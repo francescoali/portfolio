@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soluzioni | Edgine Studio</title>
+<meta name="description" content="Previsioni, pianificazione, raccomandazioni, ricerca per similarità e controllo qualità con modelli piccoli e specializzati, su hardware in sede.">
+<link rel="canonical" href="https://www.edgine.it/soluzioni.html">
+<meta property="og:title" content="Soluzioni — Edgine Studio">
+<meta property="og:image" content="https://www.edgine.it/logo.png">
+<meta name="theme-color" content="#0A0F1F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var l=localStorage.getItem('edgine-lang');if(l)document.documentElement.setAttribute('data-lang',l)}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="./" class="brand" aria-label="Edgine Studio, home"><img src="logo.png" alt="" width="34" height="34"><span>EDGINE STUDIO</span></a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="soluzioni.html" aria-current="page"><span class="it">Soluzioni</span><span class="en">Solutions</span></a>
+      <a href="lavori.html"><span class="it">Lavori</span><span class="en">Work</span></a>
+      <a href="metodo.html"><span class="it">Metodo</span><span class="en">Method</span></a>
+      <a href="studio.html"><span class="it">Studio</span><span class="en">Studio</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" type="button" aria-label="Cambia lingua / Switch language">EN</button>
+      <a class="btn btn-primary btn-sm" href="#contatti"><span class="it">Prenota la diagnosi</span><span class="en">Book a diagnostic</span></a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <canvas data-embed="dense" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow"><span class="it">Soluzioni</span><span class="en">Solutions</span></p>
+    <h1 class="h1" style="max-width:900px"><span class="it">Cinque compiti precisi. <span class="grad-text">Un'unica base dati.</span></span><span class="en">Five precise jobs. <span class="grad-text">One shared foundation.</span></span></h1>
+    <p class="lead"><span class="it">Non vendiamo un assistente che fa tutto. Costruiamo modelli piccoli, ognuno con un compito che si può misurare, tutti alimentati dallo stesso spazio di embedding dei tuoi dati.</span><span class="en">We don't sell an assistant that does everything. We build small models, each with a job that can be measured, all fed by the same embedding space of your data.</span></p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- FORECAST -->
+  <section class="cap split" id="previsione">
+    <div class="reveal">
+      <p class="num">01</p>
+      <h2 class="h2" style="margin-top:.6rem"><span class="it">Previsione</span><span class="en">Forecasting</span></h2>
+      <p class="lead" style="margin-top:1rem"><span class="it">Quanto venderai, quanto materiale servirà, quando arriverà il picco. Con la fascia di incertezza sempre in vista.</span><span class="en">How much you'll sell, how much material you'll need, when the peak will arrive. With the uncertainty band always visible.</span></p>
+      <ul>
+        <li><span class="it">Domanda per articolo, punto vendita o canale</span><span class="en">Demand by item, store or channel</span></li>
+        <li><span class="it">Modelli statistici e bayesiani, confrontati con la previsione che usi oggi</span><span class="en">Statistical and Bayesian models, compared with the forecast you use today</span></li>
+        <li><span class="it">Stime di incertezza utilizzabili per scorte di sicurezza</span><span class="en">Uncertainty estimates you can use for safety stock</span></li>
+      </ul>
+      <div class="meta"><span class="tag">Time series</span><span class="tag">Bayesian inference</span><span class="tag">CPU</span></div>
+    </div>
+    <div class="viz reveal d2" aria-hidden="true">
+      <span class="viz-label">forecast · p10–p90</span>
+      <svg viewBox="0 0 400 300">
+        <g stroke="rgba(255,255,255,.06)"><path d="M30 60H380M30 120H380M30 180H380M30 240H380"/></g>
+        <path d="M30 210L60 190 90 200 120 160 150 175 180 140 210 150" fill="none" stroke="#8791A8" stroke-width="2"/>
+        <path class="fc-band" d="M210 150L240 120 270 115 300 90 330 85 360 60 380 55V125L360 130 330 140 300 145 270 160 240 165 210 150Z" fill="rgba(89,209,181,.15)"/>
+        <path class="fc-line" d="M30 210L60 190 90 200 120 160 150 175 180 140 210 150 240 142 270 138 300 118 330 112 360 95 380 90" fill="none" stroke="#59D1B5" stroke-width="2.5"/>
+        <path d="M210 40V260" stroke="rgba(255,255,255,.2)" stroke-dasharray="4 4"/>
+        <text x="216" y="275" font-size="11" fill="#7F8BB0" font-family="ui-monospace,monospace">oggi / today</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SCHEDULING -->
+  <section class="cap split rev" id="pianificazione">
+    <div class="reveal">
+      <p class="num">02</p>
+      <h2 class="h2" style="margin-top:.6rem"><span class="it">Pianificazione</span><span class="en">Scheduling</span></h2>
+      <p class="lead" style="margin-top:1rem"><span class="it">Chi fa cosa, su quale macchina, in che ordine. Ottimizzazione matematica con i tuoi vincoli reali, non un foglio Excel rifatto ogni lunedì.</span><span class="en">Who does what, on which machine, in which order. Mathematical optimisation with your real constraints, not a spreadsheet rebuilt every Monday.</span></p>
+      <ul>
+        <li><span class="it">Turni, lotti di produzione, consegne e allocazione delle scorte</span><span class="en">Shifts, production batches, deliveries and stock allocation</span></li>
+        <li><span class="it">Programmazione intera e mista, metaeuristiche dove serve velocità</span><span class="en">Integer and mixed-integer programming, metaheuristics where speed matters</span></li>
+        <li><span class="it">Il piano proposto resta modificabile da chi lo usa</span><span class="en">The proposed plan stays editable by whoever uses it</span></li>
+      </ul>
+      <div class="meta"><span class="tag">MILP</span><span class="tag">Metaheuristics</span><span class="tag">Operations research</span></div>
+    </div>
+    <div class="viz reveal d2" aria-hidden="true">
+      <span class="viz-label">schedule · 3 lines</span>
+      <svg viewBox="0 0 400 300" class="gantt">
+        <g font-family="ui-monospace,monospace" font-size="11" fill="#7F8BB0"><text x="20" y="92">L1</text><text x="20" y="152">L2</text><text x="20" y="212">L3</text></g>
+        <g stroke="rgba(255,255,255,.06)"><path d="M50 60V240M130 60V240M210 60V240M290 60V240M370 60V240"/></g>
+        <rect class="job" x="50" y="75" width="90" height="26" rx="6" fill="#4652E4"/>
+        <rect class="job" x="146" y="75" width="120" height="26" rx="6" fill="#528FD0" style="animation-delay:.3s"/>
+        <rect class="job" x="272" y="75" width="80" height="26" rx="6" fill="#59D1B5" style="animation-delay:.6s"/>
+        <rect class="job" x="50" y="135" width="140" height="26" rx="6" fill="#59D1B5" style="animation-delay:.15s"/>
+        <rect class="job" x="196" y="135" width="70" height="26" rx="6" fill="#4652E4" style="animation-delay:.45s"/>
+        <rect class="job" x="272" y="135" width="98" height="26" rx="6" fill="#528FD0" style="animation-delay:.75s"/>
+        <rect class="job" x="50" y="195" width="60" height="26" rx="6" fill="#528FD0" style="animation-delay:.2s"/>
+        <rect class="job" x="116" y="195" width="150" height="26" rx="6" fill="#59D1B5" style="animation-delay:.5s"/>
+        <rect class="job" x="272" y="195" width="60" height="26" rx="6" fill="#4652E4" style="animation-delay:.8s"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATION -->
+  <section class="cap split" id="raccomandazione">
+    <div class="reveal">
+      <p class="num">03</p>
+      <h2 class="h2" style="margin-top:.6rem"><span class="it">Raccomandazione</span><span class="en">Recommendation</span></h2>
+      <p class="lead" style="margin-top:1rem"><span class="it">Il prodotto giusto al cliente giusto, come fanno le grandi piattaforme, ma calcolato sul tuo storico e sul tuo catalogo.</span><span class="en">The right product for the right customer, like the big platforms do, but computed on your history and your catalogue.</span></p>
+      <ul>
+        <li><span class="it">Suggerimenti per e-commerce, agenti di vendita e newsletter</span><span class="en">Suggestions for e-commerce, sales reps and newsletters</span></li>
+        <li><span class="it">Segmentazione dei clienti a partire dai dati di fatturazione</span><span class="en">Customer segmentation from billing data</span></li>
+        <li><span class="it">Ogni suggerimento è riconducibile a clienti e prodotti simili</span><span class="en">Every suggestion traces back to similar customers and products</span></li>
+      </ul>
+      <div class="meta"><span class="tag">Embeddings</span><span class="tag">Clustering</span><span class="tag">Collaborative filtering</span></div>
+    </div>
+    <div class="viz reveal d2" aria-hidden="true">
+      <span class="viz-label">customers → products</span>
+      <svg viewBox="0 0 400 300">
+        <g stroke="#528FD0" stroke-width="1.5" fill="none" opacity=".35"><path d="M90 80L310 70M90 80 310 150M90 150 310 150M90 220 310 230M90 150 310 230"/></g>
+        <g stroke="#59D1B5" stroke-width="2" fill="none" class="rec-edge"><path d="M90 150L310 70"/><path d="M90 220 310 150"/></g>
+        <g fill="#4652E4"><circle cx="90" cy="80" r="14"/><circle cx="90" cy="150" r="14"/><circle cx="90" cy="220" r="14"/></g>
+        <g fill="none" stroke="#59D1B5" stroke-width="2"><rect x="296" y="56" width="28" height="28" rx="6"/><rect x="296" y="136" width="28" height="28" rx="6"/><rect x="296" y="216" width="28" height="28" rx="6"/></g>
+        <g font-family="ui-monospace,monospace" font-size="11" fill="#7F8BB0"><text x="66" y="262" class="it">clienti</text><text x="56" y="262" class="en">customers</text><text x="282" y="272" class="it">prodotti</text><text x="282" y="272" class="en">products</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SIMILARITY -->
+  <section class="cap split rev" id="similarita">
+    <div class="reveal">
+      <p class="num">04</p>
+      <h2 class="h2" style="margin-top:.6rem"><span class="it">Ricerca per similarità</span><span class="en">Similarity search</span></h2>
+      <p class="lead" style="margin-top:1rem"><span class="it">"Trovami qualcosa di simile a questo." Su immagini, schede prodotto, articoli d'archivio o pratiche, anche quando nessuno ricorda la parola giusta.</span><span class="en">"Find me something like this." Across images, product sheets, archive articles or case files, even when nobody remembers the right keyword.</span></p>
+      <ul>
+        <li><span class="it">Indicizzazione di archivi e cataloghi digitalizzati, anche da scansioni con OCR</span><span class="en">Indexing of digitised archives and catalogues, including OCR from scans</span></li>
+        <li><span class="it">Ricerca per immagine o per testo, con filtri esatti sui metadati</span><span class="en">Search by image or text, with exact metadata filters</span></li>
+        <li><span class="it">Si integra nei motori di ricerca che usi già</span><span class="en">Plugs into the search tools you already use</span></li>
+      </ul>
+      <div class="meta"><span class="tag">Vector search</span><span class="tag">Multimodal embeddings</span><span class="tag">OCR</span></div>
+    </div>
+    <div class="viz reveal d2" aria-hidden="true">
+      <span class="viz-label">query · k-nearest</span>
+      <svg viewBox="0 0 400 300">
+        <g fill="#2A335C"><circle cx="60" cy="60" r="5"/><circle cx="110" cy="230" r="5"/><circle cx="340" cy="70" r="5"/><circle cx="350" cy="240" r="5"/><circle cx="80" cy="150" r="5"/><circle cx="300" cy="250" r="5"/><circle cx="320" cy="140" r="5"/><circle cx="150" cy="60" r="5"/><circle cx="260" cy="40" r="5"/></g>
+        <g fill="#59D1B5" class="hit"><circle cx="175" cy="130" r="6"/><circle cx="230" cy="125" r="6"/><circle cx="215" cy="180" r="6"/><circle cx="170" cy="175" r="6"/></g>
+        <circle class="ring" cx="200" cy="150" r="50" fill="none" stroke="#59D1B5" stroke-width="1.5"/>
+        <circle class="ring" cx="200" cy="150" r="50" fill="none" stroke="#4652E4" stroke-width="1.5" style="animation-delay:1.6s"/>
+        <circle cx="200" cy="150" r="9" fill="#fff"/><circle cx="200" cy="150" r="4" fill="#4652E4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- INSPECTION -->
+  <section class="cap split" id="ispezione">
+    <div class="reveal">
+      <p class="num">05</p>
+      <h2 class="h2" style="margin-top:.6rem"><span class="it">Controllo qualità visivo</span><span class="en">Visual quality inspection</span></h2>
+      <p class="lead" style="margin-top:1rem"><span class="it">Una telecamera, un PC industriale, un modello compatto. I pezzi difettosi vengono segnalati a bordo linea, in tempo reale e senza connessione a internet.</span><span class="en">A camera, an industrial PC, a compact model. Defective parts are flagged at the line, in real time, with no internet connection.</span></p>
+      <ul>
+        <li><span class="it">Reti convoluzionali e transformer compressi e quantizzati per CPU</span><span class="en">Convolutional and transformer networks, compressed and quantised for CPU</span></li>
+        <li><span class="it">Spiegazioni visive: dove il modello ha visto il difetto</span><span class="en">Visual explanations: where the model saw the defect</span></li>
+        <li><span class="it">All'inizio l'operatore conferma, il modello impara</span><span class="en">At first the operator confirms, the model learns</span></li>
+      </ul>
+      <div class="meta"><span class="tag">Computer vision</span><span class="tag">INT8</span><span class="tag">XAI</span></div>
+    </div>
+    <div class="viz reveal d2" aria-hidden="true">
+      <span class="viz-label">line camera · ok / ko</span>
+      <svg viewBox="0 0 400 300">
+        <rect x="0" y="190" width="400" height="14" fill="#1C2447"/>
+        <g stroke="#2A335C" stroke-width="2"><path d="M20 204V220M80 204V220M140 204V220M200 204V220M260 204V220M320 204V220M380 204V220"/></g>
+        <path d="M180 40H220L230 60H170Z" fill="#528FD0"/>
+        <path d="M200 60 150 186H250Z" fill="url(#beam)" opacity=".35"/>
+        <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59D1B5"/><stop offset="1" stop-color="#59D1B5" stop-opacity="0"/></linearGradient></defs>
+        <g class="belt-item"><rect x="0" y="150" width="40" height="40" rx="6" fill="#4652E4"/></g>
+        <g class="belt-item" style="animation-delay:-2s"><rect x="0" y="150" width="40" height="40" rx="6" fill="#4652E4"/><path d="M12 160L28 178" stroke="#FF6B7A" stroke-width="3"/><circle cx="20" cy="140" r="5" fill="#FF6B7A"/></g>
+        <g class="belt-item" style="animation-delay:-4s"><rect x="0" y="150" width="40" height="40" rx="6" fill="#4652E4"/></g>
+        <rect class="scan" x="150" y="110" width="100" height="2" fill="#59D1B5"/>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<!-- WHAT WE DON'T DO -->
+<section class="section dark">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow"><span class="it">Cosa non facciamo</span><span class="en">What we don't do</span></p>
+      <h2 class="h2"><span class="it">Niente chatbot generalisti. Di proposito.</span><span class="en">No general-purpose chatbots. On purpose.</span></h2>
+      <p class="lead" style="margin-top:1.2rem"><span class="it">I modelli fondazionali sono utili, ma per molti problemi di una PMI sono costosi, difficili da verificare e richiedono di mandare i dati fuori. Quando un modello generativo è davvero la risposta migliore te lo diciamo, e ti indirizziamo a chi lo fa bene.</span><span class="en">Foundation models are useful, but for many SME problems they are expensive, hard to verify and require sending data out. When a generative model really is the best answer we'll tell you, and point you to people who do it well.</span></p>
+    </div>
+    <div class="grid-2 reveal d2">
+      <div class="card"><h3><span class="it">Hardware modesto</span><span class="en">Modest hardware</span></h3><p><span class="it">Un PC o un server che spesso hai già. Nessuna GPU obbligatoria.</span><span class="en">A PC or server you often already own. No GPU required.</span></p></div>
+      <div class="card"><h3><span class="it">Nessuna API esterna</span><span class="en">No external APIs</span></h3><p><span class="it">L'inferenza avviene in sede: niente costi a token, niente dati in viaggio.</span><span class="en">Inference runs on-premise: no per-token fees, no data in transit.</span></p></div>
+      <div class="card"><h3><span class="it">Misurabile</span><span class="en">Measurable</span></h3><p><span class="it">Ogni modello ha una metrica e una baseline concordate prima di iniziare.</span><span class="en">Every model has a metric and a baseline agreed before work starts.</span></p></div>
+      <div class="card"><h3><span class="it">Riutilizzabile</span><span class="en">Reusable</span></h3><p><span class="it">Lo spazio di embedding costruito per un caso d'uso serve anche ai successivi.</span><span class="en">The embedding space built for one use case serves the next ones too.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Settori</span><span class="en">Sectors</span></p>
+      <h2 class="h2"><span class="it">Dove ha più senso.</span><span class="en">Where it fits best.</span></h2>
+      <p class="lead"><span class="it">Imprese con dati propri, margini sotto pressione e nessuna voglia di un canone cloud in più.</span><span class="en">Businesses with their own data, margins under pressure and no appetite for another cloud subscription.</span></p>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal"><p class="num">A</p><h3><span class="it">Manifattura</span><span class="en">Manufacturing</span></h3><p><span class="it">Ispezione visiva, pianificazione della produzione, previsione dei fabbisogni.</span><span class="en">Visual inspection, production scheduling, demand planning.</span></p></div>
+      <div class="card reveal d1"><p class="num">B</p><h3><span class="it">Retail ed e-commerce</span><span class="en">Retail &amp; e-commerce</span></h3><p><span class="it">Raccomandazioni, ricerca visiva nel catalogo, scorte per punto vendita.</span><span class="en">Recommendations, visual catalogue search, stock by store.</span></p></div>
+      <div class="card reveal d2"><p class="num">C</p><h3><span class="it">Editoria e archivi</span><span class="en">Publishing &amp; archives</span></h3><p><span class="it">Digitalizzazione, indicizzazione e ricerca semantica su archivi storici.</span><span class="en">Digitisation, indexing and semantic search over historical archives.</span></p></div>
+      <div class="card reveal d3"><p class="num">D</p><h3><span class="it">HoReCa e servizi</span><span class="en">Hospitality &amp; services</span></h3><p><span class="it">Analisi delle recensioni e scelta degli investimenti a più alto impatto.</span><span class="en">Review analytics and choosing the highest-impact investments.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contatti" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="orb" aria-hidden="true"></div>
+      <div style="position:relative">
+        <h2 class="h2"><span class="it">Quale di questi ti serve davvero?</span><span class="en">Which of these do you actually need?</span></h2>
+        <p><span class="it">È esattamente la domanda a cui risponde la diagnosi a prezzo fisso.</span><span class="en">That's exactly the question the fixed-price diagnostic answers.</span></p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:francescoali@edgine.it?subject=Diagnosi%20Edgine"><span class="it">Scrivici</span><span class="en">Email us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-light" href="metodo.html"><span class="it">Come funziona la diagnosi</span><span class="en">How the diagnostic works</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="./" class="brand"><img src="logo.png" alt="" width="34" height="34"><span>EDGINE STUDIO</span></a>
+        <p><span class="it">Machine learning leggero per piccole e medie imprese. Catania, Italia.</span><span class="en">Lightweight machine learning for small and mid-size businesses. Catania, Italy.</span></p>
+      </div>
+      <div>
+        <h4><span class="it">Studio</span><span class="en">Studio</span></h4>
+        <ul><li><a href="soluzioni.html"><span class="it">Soluzioni</span><span class="en">Solutions</span></a></li><li><a href="lavori.html"><span class="it">Lavori</span><span class="en">Work</span></a></li><li><a href="metodo.html"><span class="it">Metodo</span><span class="en">Method</span></a></li><li><a href="studio.html"><span class="it">Chi siamo</span><span class="en">About</span></a></li></ul>
+      </div>
+      <div>
+        <h4><span class="it">Contatti</span><span class="en">Contact</span></h4>
+        <ul><li><a href="mailto:francescoali@edgine.it">francescoali@edgine.it</a></li><li><a href="https://www.linkedin.com/in/francesco-al%C3%AC" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/francescoali" target="_blank" rel="noopener">GitHub</a></li></ul>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p style="font-size:13.5px"><span class="it">Questo sito non usa cookie, analytics né risorse di terze parti.</span><span class="en">This site uses no cookies, analytics or third-party resources.</span></p>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Edgine Studio di Francesco Alì · Catania, IT</span><span><span class="it">Nessun tracciamento, per scelta</span><span class="en">No tracking, by design</span></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

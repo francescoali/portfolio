@@ -1,535 +1,386 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edgine Studio | Ingegneria dell'IA, Edge Computing & Sistemi Decisionali</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f8fafc;--card:#ffffff;
-  --accent:#e0571a;--accent2:#00897b;
-  --text:#0f172a;--text2:#475569;--text3:#94a3b8;
-  --border:#e2e8f0;
-}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
-a{color:var(--accent);text-decoration:none}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:100;background:rgba(248,250,252,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 clamp(1rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;height:56px}
-.nav-logo{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:1px;color:var(--text);text-decoration:none}
-.nav-links{display:flex;align-items:center;gap:2rem}
-.nav-links a{font-size:13px;color:var(--text2);font-weight:500}
-.nav-links a:hover{color:var(--text)}
-.lang-btn{background:none;border:1px solid var(--border);color:var(--text2);font-size:11px;font-weight:600;padding:4px 10px;cursor:pointer}
-
-/* HERO */
-.hero{padding:4.5rem clamp(1rem,5vw,4rem) 3rem;max-width:1200px;margin:0 auto}
-.hero-tagline{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent2);margin-bottom:1rem}
-.hero-title{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;color:var(--text);margin-bottom:1.5rem}
-.hero-title span{color:var(--accent);font-weight:400;display:block;font-size:0.6em;letter-spacing:-0.5px;margin-top:0.4rem}
-.hero-sub{font-size:1.1rem;color:var(--text2);max-width:780px;line-height:1.7;margin-bottom:2rem}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-size:13px;font-weight:600;text-decoration:none;border-radius:2px}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
-.btn-ghost:hover{border-color:var(--text)}
-
-/* GENERAL SECTION WRAPPERS */
-section{padding:4rem clamp(1rem,5vw,4rem);max-width:1200px;margin:0 auto;border-top:1px solid var(--border)}
-.s-header{margin-bottom:2.5rem}
-.s-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:.5rem}
-.s-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-0.5px;color:var(--text);margin-bottom:.5rem}
-.s-sub{color:var(--text2);max-width:800px;font-size:15px;line-height:1.6}
-
-/* 3x3 SERVICES GRID - CLEAN EDITORIAL LAYOUT */
-.grid-3x3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border)}
-.grid-col-group{display:contents}
-.col-header{grid-column:span 1;padding:1.25rem 1.5rem;background:#f1f5f9;border-right:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
-.svc-cell{padding:2rem 1.75rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.svc-cell:hover{background:#fafcfd}
-.svc-num{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:0.75rem}
-.svc-cell h4{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:0.6rem;letter-spacing:-0.2px}
-.svc-desc{font-size:13.5px;color:var(--text2);line-height:1.65;margin-bottom:1.5rem}
-.svc-meta{border-top:1px dotted var(--border);padding-top:0.75rem}
-.svc-stack{font-size:11.5px;font-family:monospace;color:var(--accent2);display:block;margin-bottom:0.35rem}
-.svc-for{font-size:12px;color:var(--text3)}
-
-/* CAPABILITIES & SYSTEMS (2x2 UNBOXED GRID) */
-.systems-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border)}
-.sys-cell{padding:2.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff}
-.sys-tag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;display:block}
-.sys-cell h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;letter-spacing:-0.3px}
-.sys-cell p{font-size:14px;color:var(--text2);line-height:1.7}
-
-/* METHODOLOGY ROW */
-.method-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border);margin-top:2rem}
-.method-cell{padding:1.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff}
-.m-num{font-size:11px;font-weight:800;color:var(--accent2);margin-bottom:0.4rem}
-.method-cell h4{font-size:14px;font-weight:700;margin-bottom:0.4rem}
-.method-cell p{font-size:12.5px;color:var(--text2);line-height:1.5}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border)}
-.ct-cell{padding:2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff}
-.ct-cell i{font-size:1.5rem;color:var(--accent);margin-bottom:0.5rem;display:block}
-.ct-cell .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:0.25rem}
-.ct-cell .val a{font-weight:600;color:var(--text);font-size:14px}
-
-/* METHODOLOGY SECTION */
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border);margin-top:2rem}
-.method-cell{padding:2rem 1.75rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.m-num{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:0.6rem}
-.method-cell h3{font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;letter-spacing:-0.3px}
-.method-cell > p{font-size:13.5px;color:var(--text2);line-height:1.6;margin-bottom:1.25rem}
-
-/* Sottopunti Fase 1 */
-.sub-steps{border-top:1px dotted var(--border);padding-top:0.85rem;display:flex;flex-direction:column;gap:0.65rem}
-.sub-step{font-size:12.5px;color:var(--text2);line-height:1.45}
-.sub-step strong{color:var(--text);font-weight:600;display:inline-block;margin-right:3px}
-
-/* Opzioni di consegna Fase 3 */
-.delivery-options{display:flex;flex-direction:column;gap:0.75rem;border-top:1px dotted var(--border);padding-top:0.85rem}
-.delivery-opt{font-size:12.5px;line-height:1.45;color:var(--text2)}
-.delivery-opt strong{color:var(--accent2);font-weight:700;display:block;margin-bottom:0.15rem;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px}
-
-/* BANNER ADVISORY / CONSULENZA */
-.advisory-row{border:1px solid var(--border);border-top:none;background:#fafcfd;padding:2rem;display:flex;justify-content:space-between;align-items:center;gap:2rem}
-.adv-text{max-width:800px}
-.adv-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);margin-bottom:0.3rem;display:block}
-.advisory-row h4{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:0.35rem}
-.advisory-row p{font-size:13px;color:var(--text2);line-height:1.6}
-.adv-cta{white-space:nowrap}
-
-@media(max-width:960px){
-  .method-grid{grid-template-columns:1fr}
-  .advisory-row{flex-direction:column;align-items:flex-start;gap:1.25rem}
-}
-
-/* FOOTER */
-footer{border-top:1px solid var(--border);padding:2rem clamp(1rem,5vw,4rem);max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:12px;color:var(--text3)}
-
-@media(max-width:960px){
-  .grid-3x3{grid-template-columns:1fr}
-  .col-header{grid-column:auto}
-  .systems-grid{grid-template-columns:1fr}
-  .method-row{grid-template-columns:1fr 1fr}
-  .contact-grid{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .method-row{grid-template-columns:1fr}
-  nav .nav-links a:not(.lang-btn){display:none}
-}
-</style>
+<title>Edgine Studio | Machine learning leggero per PMI, in sede</title>
+<meta name="description" content="Edgine Studio sostituisce l'AI cloud costosa con machine learning leggero sui dati dell'azienda: previsioni, pianificazione, raccomandazioni, ricerca per similarità e controllo qualità su hardware in sede, senza modelli fondazionali.">
+<link rel="canonical" href="https://www.edgine.it/">
+<meta property="og:title" content="Edgine Studio — Machine learning leggero, sui tuoi dati, in azienda">
+<meta property="og:description" content="Modelli piccoli e specializzati su hardware in sede. Costi bassi, dati in casa, risultati verificabili.">
+<meta property="og:url" content="https://www.edgine.it/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.edgine.it/logo.png">
+<meta name="theme-color" content="#0A0F1F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var l=localStorage.getItem('edgine-lang');if(l)document.documentElement.setAttribute('data-lang',l)}catch(e){}</script>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <a href="/" class="nav-logo">
-    <img src="./logo.png" alt="Edgine Studio Logo" height="32">
-    <span>EDGINE STUDIO</span>
-  </a>
-  <div class="nav-links">
-    <a href="#services" data-lang="it">Servizi</a>
-    <a href="#services" data-lang="en" style="display:none">Services</a>
-    <!--<a href="#systems" data-lang="it">Architetture</a>
-    <a href="#systems" data-lang="en" style="display:none">Architectures</a> -->
-    <a href="#approach" data-lang="it">Come lavoriamo</a>
-    <a href="#approach" data-lang="en" style="display:none">How We Work</a>
-    <a href="#contact" data-lang="it">Contatti</a>
-    <a href="#contact" data-lang="en" style="display:none">Contacts</a>
-    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="./" class="brand" aria-label="Edgine Studio, home"><img src="logo.png" alt="" width="34" height="34"><span>EDGINE STUDIO</span></a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="soluzioni.html"><span class="it">Soluzioni</span><span class="en">Solutions</span></a>
+      <a href="lavori.html"><span class="it">Lavori</span><span class="en">Work</span></a>
+      <a href="metodo.html"><span class="it">Metodo</span><span class="en">Method</span></a>
+      <a href="studio.html"><span class="it">Studio</span><span class="en">Studio</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" type="button" aria-label="Cambia lingua / Switch language">EN</button>
+      <a class="btn btn-primary btn-sm" href="#contatti"><span class="it">Prenota la diagnosi</span><span class="en">Book a diagnostic</span></a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
-</nav>
+</header>
 
-<!-- TOP HERO -->
-<div class="hero">
-  <p class="hero-tagline">Applied AI · Operations Research · Edge Systems</p>
-  <h1 class="hero-title">
-    Edgine Studio
-    <span data-lang="it">di Francesco Ali</span>
-    <span data-lang="en" style="display:none">by Francesco Ali</span>
-  </h1>
-  <p class="hero-sub" data-lang="it">
-    Costruiamo motori decisionali, pipeline documentali e modelli edge a perimetro chiuso. Zero dipendenze da API opache, protezione totale della proprietà intellettuale e costi computazionali deterministici.
-  </p>
-  <p class="hero-sub" data-lang="en" style="display:none">
-    We build deterministic decision engines, private document pipelines, and edge-deployed inference models. Zero third-party API dependencies, complete IP protection, and predictable operational costs.
-  </p>
-  <div class="ctas">
-    <a href="mailto:francescoali@edgine.it" class="btn btn-primary"><i class="ti ti-mail"></i>Email</a>
-    <a href="https://www.linkedin.com/in/francesco-al%C3%AC" target="_blank" class="btn btn-ghost"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
-    <a href="https://github.com/francescoali" target="_blank" class="btn btn-ghost"><i class="ti ti-brand-github"></i>GitHub</a>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <canvas data-embed aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="it">Machine learning pratico per PMI</span><span class="en">Practical machine learning for SMEs</span></p>
+      <h1 class="h1">
+        <span class="it">L'intelligenza dei grandi, <span class="grad-text">sui tuoi dati</span>, nel tuo server.</span>
+        <span class="en">Big-platform intelligence, <span class="grad-text">on your data</span>, on your own server.</span>
+      </h1>
+      <p class="lead">
+        <span class="it">Sostituiamo l'AI cloud costosa con modelli piccoli e specializzati, costruiti attorno a uno spazio di embedding condiviso dei tuoi dati. Previsioni, pianificazione, raccomandazioni, ricerca per similarità e controllo qualità, su hardware modesto in sede e senza modelli fondazionali.</span>
+        <span class="en">We replace expensive cloud AI with small, specialised models built around a shared embedding space of your own data. Forecasting, scheduling, recommendation, similarity search and quality inspection, on modest on-premise hardware and with no foundation models in the loop.</span>
+      </p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contatti"><span class="it">Prenota la diagnosi</span><span class="en">Book a diagnostic</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-light" href="lavori.html"><span class="it">Guarda i lavori</span><span class="en">See the work</span></a>
+      </div>
+      <div class="hero-note">
+        <span><span class="it">Dati in azienda</span><span class="en">Data stays in-house</span></span>
+        <span><span class="it">Costi di esercizio bassi</span><span class="en">Low running costs</span></span>
+        <span><span class="it">Risultati verificabili</span><span class="en">Results you can check</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="it">Previsioni</span><span class="it">Pianificazione</span><span class="it">Raccomandazioni</span><span class="it">Ricerca per similarità</span><span class="it">Controllo qualità</span><span class="it">In sede</span><span class="it">Interpretabile</span><span class="it">GDPR &amp; AI Act</span>
+    <span class="en">Forecasting</span><span class="en">Scheduling</span><span class="en">Recommendation</span><span class="en">Similarity search</span><span class="en">Quality inspection</span><span class="en">On-premise</span><span class="en">Interpretable</span><span class="en">GDPR &amp; AI Act</span>
+    <span class="it">Previsioni</span><span class="it">Pianificazione</span><span class="it">Raccomandazioni</span><span class="it">Ricerca per similarità</span><span class="it">Controllo qualità</span><span class="it">In sede</span><span class="it">Interpretabile</span><span class="it">GDPR &amp; AI Act</span>
+    <span class="en">Forecasting</span><span class="en">Scheduling</span><span class="en">Recommendation</span><span class="en">Similarity search</span><span class="en">Quality inspection</span><span class="en">On-premise</span><span class="en">Interpretable</span><span class="en">GDPR &amp; AI Act</span>
   </div>
 </div>
 
-
-
-<!-- 1. IMMEDIATE 3x3 SERVICES GRID -->
-<section id="services">
-  <div class="s-header">
-    <p class="s-label"><span data-lang="it">Matrice Operativa</span><span data-lang="en" style="display:none">Operational Matrix</span></p>
-    <h2 class="s-title"><span data-lang="it">Servizi per Settore</span><span data-lang="en" style="display:none">Sector-Specific Services</span></h2>
-    <p class="s-sub" data-lang="it">Nove architetture collaudate per eliminare colli di bottiglia computazionali, perdite di margine e inserimento manuale dati.</p>
-    <p class="s-sub" data-lang="en" style="display:none">Nine proven architectures designed to eliminate computational bottlenecks, margin leakage, and manual operations.</p>
-  </div>
-
-  <div class="grid-3x3">
-    <!-- COLUMN HEADERS -->
-    <div class="col-header">1. E-Commerce & Retail</div>
-    <div class="col-header">2. Editoria & Documentale</div>
-    <div class="col-header">3. Industria & Manifattura</div>
-
-    <!-- ROW 1 -->
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">01.1</div>
-        <h4 data-lang="it">Support Copilot Self-Hosted</h4>
-        <h4 data-lang="en" style="display:none">Self-Hosted Support Copilots</h4>
-        <p class="svc-desc" data-lang="it">Agenti locali RAG containerizzati via Docker. Automatizzano ticket di tracking, resi e policy senza esporre anagrafiche e ordini ad API cloud esterne.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Local containerized RAG agents. Automate tracking, return status, and order policies without leaking customer data to external public APIs.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Riduzione ticket L1 (-40%)</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Tier-1 ticket reduction (-40%)</span>
-      </div>
-    </div>
-
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">02.1</div>
-        <h4 data-lang="it">Digitalizzazione Archivi & OCR</h4>
-        <h4 data-lang="en" style="display:none">Archive Digitization & OCR</h4>
-        <p class="svc-desc" data-lang="it">Parsing automatico ad alta precisione di scansioni storiche, contratti e cataloghi cartacei complessi, convertiti direttamente in record strutturati e Markdown interrogabile.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">High-precision parsing of historical scans, legacy contracts, and dense print catalogs into structured databases and queryable Markdown.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Valorizzazione archivi legacy</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Legacy archive monetization</span>
-      </div>
-    </div>
-
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">03.1</div>
-        <h4 data-lang="it">Ispezione Visiva & Agenti Edge</h4>
-        <h4 data-lang="en" style="display:none">Edge Visual Inspection Agents</h4>
-        <p class="svc-desc" data-lang="it">Modelli Vision Transformer e CNN compressi operanti su NPU o CPU locali a bordo linea. Diagnostica in tempo reale a latenza zero per rilevamento difetti fisici.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Quantized ViT and CNN architectures running on industrial edge devices. Sub-10ms defect detection with zero external internet dependencies.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Controllo qualità in linea</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Inline QA defect reduction</span>
-      </div>
-    </div>
-
-    <!-- ROW 2 -->
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">01.2</div>
-        <h4 data-lang="it">Audit Resi & Sentiment CapEx</h4>
-        <h4 data-lang="en" style="display:none">Return-Driver & CapEx Sentiment</h4>
-        <p class="svc-desc" data-lang="it">Pipeline NLP avanzate che incrociano ticket di rimborso e recensioni per identificare e quantificare esattamente le difettosità di prodotto che erodono il margine.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Advanced NLP pipelines cross-referencing return tickets and customer reviews to isolate specific SKU defects driving refund costs.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Taglio costi di reso</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Refund & margin recovery</span>
-      </div>
-    </div>
-
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">02.2</div>
-        <h4 data-lang="it">Motori di Ricerca Semantica</h4>
-        <h4 data-lang="en" style="display:none">Semantic Back-Catalog Search</h4>
-        <p class="svc-desc" data-lang="it">Motori vettoriali proprietari per redazioni e case editrici. Recupero istantaneo per concetti, citazioni e correlazioni su archivi editoriali di decenni.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Proprietary dense vector search for editorial teams. Retrieve historical articles, citations, and context using natural language concepts.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Efficienza team editoriale</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Editorial research velocity</span>
-      </div>
-    </div>
-
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">03.2</div>
-        <h4 data-lang="it">Manutenzione Predittiva Bayesiana</h4>
-        <h4 data-lang="en" style="display:none">Bayesian Predictive Maintenance</h4>
-        <p class="svc-desc" data-lang="it">Analisi di serie temporali telematiche e vibrazionali per anticipare rotture e anomalie di componenti prima che provochino fermi macchina non programmati.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Telemetry and vibration time-series anomaly detection. Flags component failure patterns weeks ahead of catastrophic equipment downtime.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Azzeramento fermi impianto</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Unplanned downtime prevention</span>
-      </div>
-    </div>
-
-    <!-- ROW 3 -->
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">01.3</div>
-        <h4 data-lang="it">Segmentazione & Matching Flotte</h4>
-        <h4 data-lang="en" style="display:none">Billing Clustering & Fleet Routing</h4>
-        <p class="svc-desc" data-lang="it">Motori di ottimizzazione vincolata per allocazione scorte multi-magazzino, routing consegne e clustering del valore cliente su dati di fatturazione storici.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Constrained optimization solvers for multi-depot stock allocation, transport dispatch routing, and billing margin segmentation.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Efficienza logistica & LTV</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Transport & fulfillment efficiency</span>
-      </div>
-    </div>
-
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">02.3</div>
-        <h4 data-lang="it">Agenti Fact-Checking & Briefing</h4>
-        <h4 data-lang="en" style="display:none">Internal Fact-Checking Agents</h4>
-        <p class="svc-desc" data-lang="it">Assistenti autonomi per il controllo di bozze e comunicati. Verificano coerenza storica e dati tabulari interni senza inviare bozze non pubblicate a server esterni.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">Autonomous verification copilots. Cross-reference unpublished drafts against internal source libraries with complete confidentiality.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Qualità e tempi di rilascio</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Turnaround time & compliance</span>
-      </div>
-    </div>
-
-    <div class="svc-cell">
-      <div>
-        <div class="svc-num">03.3</div>
-        <h4 data-lang="it">Simulazione Dati Fisici & Surrogati</h4>
-        <h4 data-lang="en" style="display:none">Physical Simulation & Surrogates</h4>
-        <p class="svc-desc" data-lang="it">Modelli matematici surrogati ad alte prestazioni per simulare stress operativi, carichi termici e parametri fisici complessi in frazioni di secondo.</p>
-        <p class="svc-desc" data-lang="en" style="display:none">High-throughput surrogate models simulating stress thresholds, thermal loads, and physical workflows orders of magnitude faster than classical solvers.</p>
-      </div>
-      <div class="svc-meta">
-
-        <span class="svc-for" data-lang="it">Focus: Accelerazione R&D industriale</span>
-        <span class="svc-for" data-lang="en" style="display:none">Focus: Industrial R&D acceleration</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- 
-2. CAPABILITIES / ARCHITECTURES 
-<section id="systems">
-  <div class="s-header">
-    <p class="s-label"><span data-lang="it">Affidabilità Tecnologica</span><span data-lang="en" style="display:none">Technical Validation</span></p>
-    <h2 class="s-title"><span data-lang="it">Architetture Decisionali Testate</span><span data-lang="en" style="display:none">Engineered Decision Frameworks</span></h2>
-    <p class="s-sub" data-lang="it">Il nostro background unisce fondamenti teorici di fisica quantitativa con l'ingegneria software applicata.</p>
-    <p class="s-sub" data-lang="en" style="display:none">Our methodology merges foundational statistical physics with applied production engineering.</p>
-  </div>
-
-  <div class="systems-grid">
-    <div class="sys-cell">
-      <span class="sys-tag">Ingegneria Computazionale</span>
-      <h3 data-lang="it">Accelerazione Inferenza Bayesiana & HPC</h3>
-      <h3 data-lang="en" style="display:none">Bayesian Acceleration & Scientific Compute</h3>
-      <p data-lang="it">Riprogettazione algoritmica di pipeline scientifiche ad altissima dimensionalità. Esperienza diretta nella riduzione drastica dei tempi computazionali tramite decorrelazione parametrica su dati astrofisici complessi (onde gravitazionali PTA).</p>
-      <p data-lang="en" style="display:none">Algorithmic refactoring of high-dimensional parameter spaces. Direct expertise in reducing computation time via parameter decorrelation on PTA gravitational-wave data analysis.</p>
-    </div>
-
-    <div class="sys-cell">
-      <span class="sys-tag">Ricerca Operativa</span>
-      <h3 data-lang="it">Algoritmi di Matching & Ottimizzazione Discreta</h3>
-      <h3 data-lang="en" style="display:none">Matching Engines & Combinatorial Optimization</h3>
-      <p data-lang="it">Sviluppo di solutori di programmazione intera e mista (MILP) per problemi di routing, allocazione nodale e bilanciamento carichi su reti distributive complesse con vincoli operativi rigidi.</p>
-      <p data-lang="en" style="display:none">Development of mixed-integer linear programming (MILP) solvers for routing, network allocation, and logistics balancing under non-negotiable operational SLAs.</p>
-    </div>
-
-    <div class="sys-cell">
-      <span class="sys-tag">Agentic AI</span>
-      <h3 data-lang="it">Sistemi Autonomi Multi-Agente in Produzione</h3>
-      <h3 data-lang="en" style="display:none">Production Multi-Agent Architectures</h3>
-      <p data-lang="it">Costruzione di workflow agentici coordinati che eseguono compiti analitici sequenziali in autonomia: estrazione da documenti disomogenei, validazione logica e push verso API e database aziendali.</p>
-      <p data-lang="en" style="display:none">Deploying deterministic multi-agent architectures that autonomously parse unstructured feeds, execute sanity validation, and push clean transactions directly to ERP/database systems.</p>
-    </div>
-
-    <div class="sys-cell">
-      <span class="sys-tag">Edge Computing</span>
-      <h3 data-lang="it">Modelli Compatti su Hardware Vincolato</h3>
-      <h3 data-lang="en" style="display:none">Quantized Models on Constrained Hardware</h3>
-      <p data-lang="it">Adattamento e quantizzazione di modelli deep learning e computer vision per operare con bassissimo consumo energetico e footprint ridotto su CPU e acceleratori industriali on-premise.</p>
-      <p data-lang="en" style="display:none">Model compression and quantization enabling advanced neural architectures to run on low-power industrial processors without thermal degradation or external network calls.</p>
-    </div>
-  </div>
-</section>
--->
-
-<!-- 3. COME LAVORIAMO / INGAGGI -->
-<section id="approach">
-  <div class="s-header">
-    <p class="s-label"><span data-lang="it">Modello Operativo</span><span data-lang="en" style="display:none">Operating Model</span></p>
-    <h2 class="s-title"><span data-lang="it">Dall'Audit all'Integrazione in Produzione</span><span data-lang="en" style="display:none">From Audit to Production Deployment</span></h2>
-    <p class="s-sub" data-lang="it">Iterazioni ingegneristiche trasparenti, metriche di ROI chiare prima di scrivere codice e formule contrattuali adatte alla tua struttura.</p>
-    <p class="s-sub" data-lang="en" style="display:none">Transparent engineering sprints, clear ROI benchmarks prior to implementation, and flexible handover agreements.</p>
-  </div>
-
-  <div class="method-grid">
-    
-    <!-- FASE 1: FATTIBILITÀ -->
-    <div class="method-cell">
-      <div>
-        <div class="m-num">Fase 01</div>
-        <h3 data-lang="it">Studio di Fattibilità</h3>
-        <h3 data-lang="en" style="display:none">Feasibility Assessment</h3>
-        <p data-lang="it">Validiamo la tenuta tecnica ed economica del caso d'uso prima di qualsiasi impegno di sviluppo esteso.</p>
-        <p data-lang="en" style="display:none">We validate the technical and economic viability of the pipeline prior to writing production software.</p>
-      </div>
-      <div class="sub-steps">
-        <div class="sub-step">
-          <strong>1.1 Audit & Proposta:</strong> 
-          <span data-lang="it">Ispezione preliminare di dati, processi operativi e definizione chiara dei requisiti tecnici.</span>
-          <span data-lang="en" style="display:none">Preliminary review of data feeds, operations, and technical specifications.</span>
-        </div>
-        <div class="sub-step">
-          <strong>1.2 Validazione:</strong> 
-          <span data-lang="it">Test di benchmark su dataset campione per verificare accuratezza, latenza e fattibilità matematica.</span>
-          <span data-lang="en" style="display:none">Benchmark tests on sample datasets verifying accuracy, latency, and viability.</span>
-        </div>
-        <div class="sub-step">
-          <strong>1.3 Progetto Esecutivo:</strong> 
-          <span data-lang="it">Stesura dell'architettura finale, metriche di SLA concordate e piano di delivery a perimetro fisso.</span>
-          <span data-lang="en" style="display:none">Architectural specs, SLA thresholds, and fixed-scope delivery schedule.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- FASE 2: SVILUPPO ON-PREM -->
-    <div class="method-cell">
-      <div>
-        <div class="m-num">Fase 02</div>
-        <h3 data-lang="it">Sviluppo On-Premise</h3>
-        <h3 data-lang="en" style="display:none">On-Premise Engineering</h3>
-        <p data-lang="it">Costruzione del software, quantizzazione dei modelli ed esecuzione diretta sul runtime aziendale.</p>
-        <p data-lang="en" style="display:none">Model compression, pipeline implementation, and deployment on enterprise runtime nodes.</p>
-      </div>
-      <div class="sub-steps">
-        <div class="sub-step">
-          <strong>Containerizzazione:</strong> 
-          <span data-lang="it">Rilascio in ambienti isolati Docker orchestrati per operare su macchine, server locali o edge.</span>
-          <span data-lang="en" style="display:none">Isolated Dockerized instances built for local servers or dedicated edge microchips.</span>
-        </div>
-        <div class="sub-step">
-          <strong>Isolamento Dati:</strong> 
-          <span data-lang="it">Inferenza eseguita interamente a perimetro chiuso, eliminando rischi di leak o conformità GDPR.</span>
-          <span data-lang="en" style="display:none">Strict local-only inference avoiding compliance friction and unauthorized external calls.</span>
-        </div>
-        <div class="sub-step">
-          <strong>Integrazione ERP/DB:</strong> 
-          <span data-lang="it">Interfacce FastAPI e webhook operativi per dialogare con i database già presenti in azienda.</span>
-          <span data-lang="en" style="display:none">Lightweight FastAPI interfaces and webhooks integrating with established legacy ERPs.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- FASE 3: CONSEGNA & LICENZA -->
-    <div class="method-cell">
-      <div>
-        <div class="m-num">Fase 03</div>
-        <h3 data-lang="it">Formule di Rilascio</h3>
-        <h3 data-lang="en" style="display:none">Handover Options</h3>
-        <p data-lang="it">Massima libertà contrattuale sul rilascio, strutturata sulle priorità di bilancio (CapEx o OpEx).</p>
-        <p data-lang="en" style="display:none">Contractual versatility tailored to fit capital or operational expenditure requirements.</p>
-      </div>
-      <div class="delivery-options">
-        <div class="delivery-opt">
-          <strong data-lang="it">Opzione A · Cessione Asset (CapEx)</strong>
-          <strong data-lang="en" style="display:none">Option A · Full IP Transfer (CapEx)</strong>
-          <span data-lang="it">Trasferimento completo del codice sorgente, documentazione tecnica e licenza commerciale perenne. Nessun canone ricorrente.</span>
-          <span data-lang="en" style="display:none">Full source-code repository handover, documentation, and perpetual license. Zero recurring royalties.</span>
-        </div>
-        <div class="delivery-opt">
-          <strong data-lang="it">Opzione B · Sottoscrizione & Manutenzione</strong>
-          <strong data-lang="en" style="display:none">Option B · Subscription & SLA</strong>
-          <span data-lang="it">Modello a sottoscrizione con <strong>18 mesi di manutenzione evolutiva inclusa</strong>, monitoraggio drift dei dati e adeguamento periodico.</span>
-          <span data-lang="en" style="display:none">Subscription framework including <strong>18 months of maintenance</strong>, drift monitoring, and model optimization.</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- BLOCCO DEDICATO ALL'ADVISORY E ORIENTAMENTO STRATEGICO -->
-  <div class="advisory-row">
-    <div class="adv-text">
-      <span class="adv-tag" data-lang="it">Consulenza Strategica Preliminare</span>
-      <span class="adv-tag" data-lang="en" style="display:none">Strategic Discovery Advisory</span>
-      <h4 data-lang="it">Non sai ancora dove l'IA può tagliare costi nella tua azienda?</h4>
-      <h4 data-lang="en" style="display:none">Uncertain where AI can reduce overhead in your operations?</h4>
-      <p data-lang="it">
-        Offriamo sessioni di advisory dedicate per mappare i processi operativi, analizzare fogli di calcolo ridondanti e flussi manuali. Identifichiamo i 2–3 colli di bottiglia su cui un intervento di automazione o ricerca operativa produce il maggior ritorno economico calcolabile.
+<!-- PROBLEM -->
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow"><span class="it">Il problema</span><span class="en">The problem</span></p>
+      <h2 class="h2"><span class="it">Il collo di bottiglia non è l'idea. È il calcolo.</span><span class="en">The bottleneck isn't the idea. It's compute.</span></h2>
+      <p class="lead" style="margin-top:1.2rem">
+        <span class="it">Il settore compete su modelli sempre più grandi e sul controllo in linguaggio naturale. Per una piccola o media impresa significa canoni a consumo, dati su server di terzi e risposte difficili da verificare. Noi facciamo il contrario: un design accurato al posto della potenza di calcolo.</span>
+        <span class="en">The industry competes on ever-larger models and natural-language control. For a small or mid-size business that means usage-based fees, data on someone else's servers and answers that are hard to check. We do the opposite: careful design instead of raw compute.</span>
       </p>
-      <p data-lang="en" style="display:none">
-        We provide structured technical advisory sprints to map internal workflows and manual spreadsheets. We diagnose and rank the top 2–3 bottlenecks where applied algorithms or deterministic AI generate verifiable ROI.
+      <p style="margin-top:1rem;color:var(--text2)">
+        <span class="it">Le tecniche che le grandi piattaforme digitali usano da anni (raccomandazioni, previsioni, ricerca per similarità) oggi possono girare su un server in sede. In Italia quasi nessuno le offre alle PMI in questa forma.</span>
+        <span class="en">The techniques big digital platforms have used for years (recommendation, forecasting, similarity search) can now run on an on-premise server. In Italy almost nobody offers them to SMEs in this form.</span>
       </p>
     </div>
-    <div class="adv-cta">
-      <a href="mailto:francescoali@edgine.it?subject=Richiesta%20Advisory%20Strategico" class="btn btn-ghost">
-        <i class="ti ti-compass"></i>
-        <span data-lang="it">Prenota un Check-Up</span>
-        <span data-lang="en" style="display:none">Book a Diagnostic</span>
-      </a>
-    </div>
-  </div>
-</section>
-<!-- 4. CONTACT -->
-<section id="contact">
-  <div class="s-header">
-    <p class="s-label"><span data-lang="it">Contatti</span><span data-lang="en" style="display:none">Contact</span
-    </span></p>
-    <h2 class="s-title"><span data-lang="it">Parliamo</span><span data-lang="en" style="display:none">Let's Talk</span></h2>
-    
-    <p class="s-sub" data-lang="en" style="display:none">No account managers or sales layers: speak directly with the engineer building your system.</p>
-  </div>
-  
-  <div class="contact-grid">
-    <div class="ct-cell">
-      <i class="ti ti-mail"></i>
-      <div class="lbl">Email Diretta</div>
-      <div class="val"><a href="mailto:francescoali@edgine.it">francescoali@edgine.it</a></div>
-    </div>
-    <div class="ct-cell">
-      <i class="ti ti-brand-linkedin"></i>
-      <div class="lbl">LinkedIn</div>
-      <div class="val"><a href="https://www.linkedin.com/in/francesco-al%C3%AC" target="_blank">Francesco Alì</a></div>
-    </div>
-    <div class="ct-cell">
-      <i class="ti ti-brand-github"></i>
-      <div class="lbl">Repository Tecnico</div>
-      <div class="val"><a href="https://github.com/francescoali" target="_blank">github.com/francescoali</a></div>
+    <div class="compare reveal d2" role="table" aria-label="Confronto">
+      <div class="compare-head" role="row"><span></span><span class="it">AI cloud generalista</span><span class="en">General cloud AI</span><span class="us">Edgine</span></div>
+      <div class="compare-row" role="row">
+        <span class="k"><span class="it">Costo di esercizio</span><span class="en">Running cost</span></span>
+        <span class="them"><span class="it">a consumo</span><span class="en">usage-based</span><div class="meter"><i style="--w:88%"></i></div></span>
+        <span class="us"><span class="it">basso, prevedibile</span><span class="en">low, predictable</span><div class="meter"><i style="--w:18%"></i></div></span>
+      </div>
+      <div class="compare-row" role="row">
+        <span class="k"><span class="it">Dati fuori azienda</span><span class="en">Data leaving the firm</span></span>
+        <span class="them"><span class="it">sì</span><span class="en">yes</span><div class="meter"><i style="--w:92%"></i></div></span>
+        <span class="us"><span class="it">no</span><span class="en">no</span><div class="meter"><i style="--w:4%"></i></div></span>
+      </div>
+      <div class="compare-row" role="row">
+        <span class="k"><span class="it">Comportamento opaco</span><span class="en">Opaque behaviour</span></span>
+        <span class="them"><span class="it">alto</span><span class="en">high</span><div class="meter"><i style="--w:80%"></i></div></span>
+        <span class="us"><span class="it">misurabile</span><span class="en">measurable</span><div class="meter"><i style="--w:22%"></i></div></span>
+      </div>
+      <div class="compare-row" role="row">
+        <span class="k"><span class="it">Calcolo richiesto</span><span class="en">Compute required</span></span>
+        <span class="them"><span class="it">GPU / cloud</span><span class="en">GPU / cloud</span><div class="meter"><i style="--w:95%"></i></div></span>
+        <span class="us"><span class="it">PC o server</span><span class="en">PC or server</span><div class="meter"><i style="--w:14%"></i></div></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Edgine Studio di Francesco Alì · Catania, IT</p>
+<!-- OUTCOMES -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Cosa cambia</span><span class="en">What changes</span></p>
+      <h2 class="h2"><span class="it">Risultati che il titolare può capire e controllare.</span><span class="en">Outcomes the owner can understand and check.</span></h2>
+    </div>
+    <div class="grid-4">
+      <article class="card outcome reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg></div>
+        <p class="big"><span class="it">Meno difetti</span><span class="en">Fewer defects</span></p>
+        <p><span class="it">Ispezione visiva con modelli compatti a bordo linea, su CPU o piccoli acceleratori.</span><span class="en">Visual inspection with compact models at the line, on CPUs or small accelerators.</span></p>
+      </article>
+      <article class="card outcome reveal d1">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div>
+        <p class="big"><span class="it">Piani migliori</span><span class="en">Better plans</span></p>
+        <p><span class="it">Previsioni della domanda e pianificazione di scorte e produzione, con l'incertezza dichiarata.</span><span class="en">Demand forecasts and stock and production plans, with the uncertainty stated.</span></p>
+      </article>
+      <article class="card outcome reveal d2">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 10.5 16M16 7.5 13.5 16M8.5 6h7"/></svg></div>
+        <p class="big"><span class="it">Prodotti più mirati</span><span class="en">Better-targeted products</span></p>
+        <p><span class="it">Raccomandazioni e ricerca per similarità su clienti, cataloghi e archivi, più in fretta.</span><span class="en">Recommendation and similarity search across customers, catalogues and archives, faster.</span></p>
+      </article>
+      <article class="card outcome reveal d3">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <p class="big"><span class="it">Dati in casa</span><span class="en">Data in-house</span></p>
+        <p><span class="it">Funzioni che prima richiedevano un budget cloud, con costi di esercizio bassi e nessun invio a terzi.</span><span class="en">Capabilities that used to need a cloud budget, with low running costs and nothing sent to third parties.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Come funziona</span><span class="en">How it works</span></p>
+      <h2 class="h2"><span class="it">Uno spazio condiviso. Tanti modelli piccoli.</span><span class="en">One shared space. Many small models.</span></h2>
+      <p class="lead"><span class="it">Trasformiamo ordini, immagini, recensioni e documenti in un unico spazio di embedding: una mappa in cui le cose simili stanno vicine. Sopra quella mappa lavorano modelli specializzati, ognuno con un compito preciso e misurabile.</span><span class="en">We turn orders, images, reviews and documents into a single embedding space: a map where similar things sit close together. Specialised models work on top of that map, each with one precise, measurable job.</span></p>
+    </div>
+    <div class="pipeline reveal">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Fonti dati, spazio di embedding condiviso, modelli specializzati">
+        <defs>
+          <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#4652E4"/><stop offset="1" stop-color="#59D1B5"/></linearGradient>
+          <radialGradient id="rg"><stop offset="0" stop-color="#528FD0" stop-opacity=".35"/><stop offset="1" stop-color="#528FD0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g fill="none" stroke="url(#pg)" stroke-width="2" class="flow" opacity=".75">
+          <path d="M210 65C330 65 330 215 385 215"/><path d="M210 165C330 165 330 215 385 215"/>
+          <path d="M210 265C330 265 330 215 385 215"/><path d="M210 365C330 365 330 215 385 215"/>
+          <path d="M615 215C690 215 690 55 775 55"/><path d="M615 215C690 215 690 135 775 135"/>
+          <path d="M615 215H775"/><path d="M615 215C690 215 690 295 775 295"/><path d="M615 215C690 215 690 375 775 375"/>
+        </g>
+        <g font-family="Segoe UI,system-ui,sans-serif" font-size="19" font-weight="600" fill="#E6EAF5">
+          <g fill="#121935" stroke="rgba(255,255,255,.14)">
+            <rect x="20" y="40" width="190" height="50" rx="12"/><rect x="20" y="140" width="190" height="50" rx="12"/>
+            <rect x="20" y="240" width="190" height="50" rx="12"/><rect x="20" y="340" width="190" height="50" rx="12"/>
+          </g>
+          <text x="40" y="72" class="it">Ordini · ERP</text><text x="40" y="72" class="en">Orders · ERP</text>
+          <text x="40" y="172" class="it">Immagini · sensori</text><text x="40" y="172" class="en">Images · sensors</text>
+          <text x="40" y="272" class="it">Clienti · recensioni</text><text x="40" y="272" class="en">Customers · reviews</text>
+          <text x="40" y="372" class="it">Documenti</text><text x="40" y="372" class="en">Documents</text>
+        </g>
+        <circle cx="500" cy="215" r="150" fill="url(#rg)"/>
+        <circle cx="500" cy="215" r="112" fill="#0A0F1F" stroke="url(#pg)" stroke-width="2"/>
+        <g class="pulse">
+          <circle cx="462" cy="180" r="5" fill="#4652E4"/><circle cx="475" cy="168" r="4" fill="#4652E4"/><circle cx="450" cy="195" r="4" fill="#4652E4"/><circle cx="470" cy="192" r="3" fill="#4652E4"/>
+          <circle cx="535" cy="175" r="5" fill="#59D1B5"/><circle cx="548" cy="190" r="4" fill="#59D1B5"/><circle cx="525" cy="190" r="3" fill="#59D1B5"/>
+          <circle cx="480" cy="250" r="5" fill="#528FD0"/><circle cx="495" cy="262" r="4" fill="#528FD0"/><circle cx="468" cy="262" r="3" fill="#528FD0"/>
+          <circle cx="540" cy="248" r="4" fill="#8FA2FF"/><circle cx="552" cy="236" r="5" fill="#8FA2FF"/><circle cx="556" cy="258" r="3" fill="#8FA2FF"/>
+        </g>
+        <text x="500" y="352" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#59D1B5" class="it">SPAZIO DI EMBEDDING</text>
+        <text x="500" y="352" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="15" fill="#59D1B5" class="en">EMBEDDING SPACE</text>
+        <g font-family="Segoe UI,system-ui,sans-serif" font-size="19" font-weight="600" fill="#fff">
+          <g fill="none" stroke="url(#pg)" stroke-width="1.5">
+            <rect x="775" y="32" width="205" height="46" rx="23"/><rect x="775" y="112" width="205" height="46" rx="23"/>
+            <rect x="775" y="192" width="205" height="46" rx="23"/><rect x="775" y="272" width="205" height="46" rx="23"/>
+            <rect x="775" y="352" width="205" height="46" rx="23"/>
+          </g>
+          <text x="797" y="62" class="it">Previsione</text><text x="797" y="62" class="en">Forecasting</text>
+          <text x="797" y="142" class="it">Pianificazione</text><text x="797" y="142" class="en">Scheduling</text>
+          <text x="797" y="222" class="it">Raccomandazione</text><text x="797" y="222" class="en">Recommendation</text>
+          <text x="797" y="302" class="it">Similarità</text><text x="797" y="302" class="en">Similarity</text>
+          <text x="797" y="382" class="it">Ispezione</text><text x="797" y="382" class="en">Inspection</text>
+        </g>
+      </svg>
+      <div class="pipe-legend">
+        <div><strong><span class="it">1 · I tuoi dati</span><span class="en">1 · Your data</span></strong><p><span class="it">Quello che hai già: gestionale, foto di linea, recensioni, archivi. Nessuna raccolta da zero.</span><span class="en">What you already have: ERP, line photos, reviews, archives. No collecting from scratch.</span></p></div>
+        <div><strong><span class="it">2 · Una mappa comune</span><span class="en">2 · One shared map</span></strong><p><span class="it">Un solo spazio di rappresentazione, riusato da tutti i modelli: si costruisce una volta e serve molte volte.</span><span class="en">One representation space reused by every model: built once, used many times.</span></p></div>
+        <div><strong><span class="it">3 · Modelli piccoli</span><span class="en">3 · Small models</span></strong><p><span class="it">Specializzati, veloci su CPU, confrontati con una baseline prima di andare in produzione.</span><span class="en">Specialised, fast on CPU, checked against a baseline before going live.</span></p></div>
+      </div>
+    </div>
+    <p style="margin-top:28px"><a class="link-arrow" href="soluzioni.html"><span class="it">Le cinque capacità nel dettaglio</span><span class="en">The five capabilities in detail</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Lavori selezionati</span><span class="en">Selected work</span></p>
+      <h2 class="h2"><span class="it">Risultati misurati, non promesse.</span><span class="en">Measured results, not promises.</span></h2>
+      <p class="lead"><span class="it">Le imprese comprano guardando ai risultati degli altri. Ecco tre lavori che mostrano cosa intendiamo per design al posto del calcolo.</span><span class="en">Businesses buy on peer proof. Here are three pieces of work that show what we mean by design instead of compute.</span></p>
+    </div>
+    <div class="grid-3">
+      <article class="card case reveal">
+        <div class="case-visual">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#528FD0" opacity=".55"><ellipse cx="280" cy="80" rx="90" ry="45" transform="rotate(-20 280 80)"/><ellipse cx="280" cy="80" rx="60" ry="28" transform="rotate(-20 280 80)"/><ellipse cx="280" cy="80" rx="30" ry="13" transform="rotate(-20 280 80)" stroke="#59D1B5"/></g>
+            <path class="fc-line" d="M20 150L60 120 85 140 120 90 150 110 190 70 220 95 250 60 280 80 300 72" fill="none" stroke="#59D1B5" stroke-width="2"/>
+          </svg>
+          <p class="case-metric">1000×<small class="it">campionamento più veloce</small><small class="en">faster sampling</small></p>
+        </div>
+        <div class="case-body">
+          <p class="ctx"><span class="it">Ricerca · ICSC</span><span class="en">Research · ICSC</span></p>
+          <h3>FastParam</h3>
+          <p><span class="it">Inferenza bayesiana su dati di pulsar per le onde gravitazionali: un modello generativo scelto con cura ha ridotto i tempi MCMC di tre ordini di grandezza, su un cluster di CPU.</span><span class="en">Bayesian inference on pulsar data for gravitational waves: a carefully chosen generative model cut MCMC time by three orders of magnitude, on a CPU cluster.</span></p>
+          <div class="tags"><span class="tag">Bayesian</span><span class="tag">MCMC</span><span class="tag">HPC CPU</span><span class="tag">Springer LNCS</span></div>
+          <a class="link-arrow" href="lavori.html#fastparam"><span class="it">Leggi il caso</span><span class="en">Read the case</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="card case reveal d1">
+        <div class="case-visual">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="bars">
+              <rect class="job" x="180" y="30" width="34" height="120" rx="4" fill="#59D1B5"/>
+              <rect class="job" x="224" y="70" width="34" height="80" rx="4" fill="#2A335C"/>
+              <rect class="job" x="268" y="45" width="34" height="105" rx="4" fill="#59D1B5" style="animation-delay:.2s"/>
+              <rect class="job" x="312" y="95" width="34" height="55" rx="4" fill="#2A335C"/>
+              <rect class="job" x="356" y="55" width="34" height="95" rx="4" fill="#4652E4" style="animation-delay:.4s"/>
+            </g>
+          </svg>
+          <p class="case-metric">ABSA + MIP<small class="it">interventi scelti entro il budget</small><small class="en">interventions picked within budget</small></p>
+        </div>
+        <div class="case-body">
+          <p class="ctx"><span class="it">Cliente · HoReCa</span><span class="en">Client · HoReCa</span></p>
+          <h3><span class="it">Dalle recensioni al piano d'investimento</span><span class="en">From reviews to a capex plan</span></h3>
+          <p><span class="it">Sentiment per aspetto sulle recensioni, valutato a stelle per ogni tema, poi programmazione matematica per scegliere quali interventi finanziare con il budget disponibile.</span><span class="en">Aspect-based sentiment on reviews, star-rated per topic, then mathematical programming to choose which interventions to fund within the available budget.</span></p>
+          <div class="tags"><span class="tag">ABSA</span><span class="tag">Integer programming</span><span class="tag">Serverless API</span></div>
+          <a class="link-arrow" href="lavori.html#capex"><span class="it">Leggi il caso</span><span class="en">Read the case</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="card case reveal d2">
+        <div class="case-visual">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M150 150C230 150 250 40 330 40H400" fill="none" stroke="#59D1B5" stroke-width="2.5"/>
+            <g fill="#4652E4"><circle cx="170" cy="148" r="4"/><circle cx="195" cy="144" r="4"/><circle cx="215" cy="150" r="4"/><circle cx="230" cy="140" r="4"/></g>
+            <g fill="#59D1B5"><circle cx="300" cy="44" r="4"/><circle cx="325" cy="38" r="4"/><circle cx="350" cy="44" r="4"/><circle cx="375" cy="40" r="4"/></g>
+          </svg>
+          <p class="case-metric">0,99 F1<small class="it">in millisecondi, senza LLM</small><small class="en">in milliseconds, no LLM</small></p>
+        </div>
+        <div class="case-body">
+          <p class="ctx"><span class="it">R&amp;D interna</span><span class="en">Internal R&amp;D</span></p>
+          <h3><span class="it">Un agente senza LLM</span><span class="en">An agent without an LLM</span></h3>
+          <p><span class="it">Un agente autonomo guidato da regressione logistica su dati fisici e visione artificiale su misura: dimostra che "agente" e "generativo" sono concetti indipendenti.</span><span class="en">An autonomous agent driven by logistic regression on physical data and custom computer vision: proof that "agentic" and "generative" are independent ideas.</span></p>
+          <div class="tags"><span class="tag">Edge AI</span><span class="tag">Computer vision</span><span class="tag">Physical AI</span></div>
+          <a class="link-arrow" href="lavori.html#agent"><span class="it">Leggi il caso</span><span class="en">Read the case</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:32px"><a class="btn btn-ghost" href="lavori.html"><span class="it">Tutti i lavori</span><span class="en">All work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section-tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="v grad-text" data-count="1000" data-suffix="×">1000×</div><p class="l"><span class="it">tempo di campionamento ridotto in inferenza astrofisica</span><span class="en">reduction in sampling time for astrophysical inference</span></p></div>
+      <div class="stat reveal d1"><div class="v grad-text" data-count="50" data-suffix="×">50×</div><p class="l"><span class="it">un segnale cinquanta volte più debole del rumore, estratto</span><span class="en">a signal fifty times weaker than the noise, extracted</span></p></div>
+      <div class="stat reveal d2"><div class="v grad-text" data-count="3" data-suffix="×">3×</div><p class="l"><span class="it">meno parametri con metaeuristiche, a parità di accuratezza</span><span class="en">fewer parameters via metaheuristics, with negligible accuracy loss</span></p></div>
+      <div class="stat reveal d3"><div class="v grad-text">0</div><p class="l"><span class="it">modelli fondazionali nei sistemi che proponiamo</span><span class="en">foundation models in the systems we propose</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT -->
+<section class="section" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Come si comincia</span><span class="en">How to start</span></p>
+      <h2 class="h2"><span class="it">Si parte piccoli, a prezzo fisso.</span><span class="en">Start small, at a fixed price.</span></h2>
+      <p class="lead"><span class="it">Prima di ogni progetto c'è una diagnosi a perimetro chiuso: capisci cosa è fattibile, quanto vale e cosa costa, prima di impegnarti.</span><span class="en">Every project starts with a fixed-scope diagnostic: you learn what's feasible, what it's worth and what it costs before you commit.</span></p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3><span class="it">Diagnosi</span><span class="en">Diagnostic</span></h3>
+        <p><span class="it">Analizziamo dati e processi, misuriamo una baseline e ordiniamo 2–3 opportunità per valore. Ne esci con un sì o un no motivato.</span><span class="en">We review data and processes, measure a baseline and rank 2–3 opportunities by value. You leave with a reasoned yes or no.</span></p>
+        <span class="badge"><span class="it">Prezzo e perimetro fissi</span><span class="en">Fixed price and scope</span></span>
+      </div>
+      <div class="step reveal d1">
+        <h3><span class="it">Progetto</span><span class="en">Project</span></h3>
+        <p><span class="it">Costruiamo il modello, lo validiamo contro la baseline e lo mettiamo in sede con una persona nel ciclo decisionale.</span><span class="en">We build the model, validate it against the baseline and deploy it on-premise with a person in the decision loop.</span></p>
+        <span class="badge"><span class="it">Obiettivi misurabili</span><span class="en">Measurable targets</span></span>
+      </div>
+      <div class="step reveal d2">
+        <h3><span class="it">Esercizio</span><span class="en">Operation</span></h3>
+        <p><span class="it">Cessione completa del codice, oppure manutenzione con monitoraggio delle prestazioni nel tempo.</span><span class="en">Full code handover, or maintenance with performance monitoring over time.</span></p>
+        <span class="badge"><span class="it">Tu scegli la formula</span><span class="en">You choose the terms</span></span>
+      </div>
+    </div>
+    <p style="margin-top:36px"><a class="link-arrow" href="metodo.html"><span class="it">Il metodo per intero</span><span class="en">The full method</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Principi</span><span class="en">Principles</span></p>
+      <h2 class="h2"><span class="it">Niente magia. Solo modelli che si possono controllare.</span><span class="en">No magic. Just models you can check.</span></h2>
+    </div>
+    <div class="principles">
+      <div class="principle reveal"><span class="num">01</span><div><h3><span class="it">Interpretabile per costruzione</span><span class="en">Interpretable by design</span></h3><p><span class="it">Senza AI generativa il comportamento è in gran parte spiegabile e misurabile, e non ci sono allucinazioni.</span><span class="en">Without generative AI, behaviour is mostly explainable and measurable, and there is no hallucination.</span></p></div></div>
+      <div class="principle reveal d1"><span class="num">02</span><div><h3><span class="it">Onesti sugli errori</span><span class="en">Honest about errors</span></h3><p><span class="it">Anche i modelli piccoli sbagliano. Per questo confrontiamo ogni modello con una baseline e partiamo con una persona nel ciclo.</span><span class="en">Small models can still be wrong. So we test every model against a baseline and start with a human in the loop.</span></p></div></div>
+      <div class="principle reveal"><span class="num">03</span><div><h3><span class="it">Design al posto del calcolo</span><span class="en">Design over compute</span></h3><p><span class="it">Il calcolo è il vero ostacolo all'adozione. Un'architettura curata rende inutile l'hardware costoso.</span><span class="en">Compute is the real barrier to adoption. Careful architecture makes expensive hardware unnecessary.</span></p></div></div>
+      <div class="principle reveal d1"><span class="num">04</span><div><h3><span class="it">GDPR e AI Act documentati</span><span class="en">GDPR and AI Act, documented</span></h3><p><span class="it">Un approccio documentato pensato per supportare la conformità, non per garantirla. La revisione legale la fanno i partner.</span><span class="en">A documented approach designed to support compliance, not guarantee it. Legal review is done by partners.</span></p></div></div>
+      <div class="principle reveal"><span class="num">05</span><div><h3><span class="it">Piccoli di proposito</span><span class="en">Small on purpose</span></h3><p><span class="it">Uno studio specialistico di data science: parli con chi costruisce il sistema, non con un commerciale.</span><span class="en">A specialist data-science studio: you talk to the person building the system, not a salesperson.</span></p></div></div>
+      <div class="principle reveal d1"><span class="num">06</span><div><h3><span class="it">Indipendenti dai fornitori</span><span class="en">Vendor-neutral</span></h3><p><span class="it">Nessun legame con piattaforme o produttori. Per installazione e aspetti legali lavoriamo con partner.</span><span class="en">No ties to platforms or hardware makers. We partner for deployment and legal review.</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="contatti" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="orb" aria-hidden="true"></div>
+      <div style="position:relative">
+        <h2 class="h2"><span class="it">Hai dati che lavorano poco?</span><span class="en">Got data that isn't pulling its weight?</span></h2>
+        <p><span class="it">Raccontaci il tuo processo in una mail. Ti rispondiamo con una proposta di diagnosi a prezzo fisso, oppure con un no se non ha senso.</span><span class="en">Describe your process in an email. We'll reply with a fixed-price diagnostic proposal, or a no if it doesn't make sense.</span></p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:francescoali@edgine.it?subject=Diagnosi%20Edgine"><span class="it">Scrivici</span><span class="en">Email us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-light" href="https://www.linkedin.com/in/francesco-al%C3%AC" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="./" class="brand"><img src="logo.png" alt="" width="34" height="34"><span>EDGINE STUDIO</span></a>
+        <p><span class="it">Machine learning leggero per piccole e medie imprese. Catania, Italia.</span><span class="en">Lightweight machine learning for small and mid-size businesses. Catania, Italy.</span></p>
+      </div>
+      <div>
+        <h4><span class="it">Studio</span><span class="en">Studio</span></h4>
+        <ul><li><a href="soluzioni.html"><span class="it">Soluzioni</span><span class="en">Solutions</span></a></li><li><a href="lavori.html"><span class="it">Lavori</span><span class="en">Work</span></a></li><li><a href="metodo.html"><span class="it">Metodo</span><span class="en">Method</span></a></li><li><a href="studio.html"><span class="it">Chi siamo</span><span class="en">About</span></a></li></ul>
+      </div>
+      <div>
+        <h4><span class="it">Contatti</span><span class="en">Contact</span></h4>
+        <ul><li><a href="mailto:francescoali@edgine.it">francescoali@edgine.it</a></li><li><a href="https://www.linkedin.com/in/francesco-al%C3%AC" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/francescoali" target="_blank" rel="noopener">GitHub</a></li></ul>
+      </div>
+      <div>
+        <h4><span class="it">Privacy</span><span class="en">Privacy</span></h4>
+        <p style="font-size:13.5px"><span class="it">Questo sito non usa cookie, analytics né risorse di terze parti.</span><span class="en">This site uses no cookies, analytics or third-party resources.</span></p>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Edgine Studio di Francesco Alì · Catania, IT</span><span><span class="it">Nessun tracciamento, per scelta</span><span class="en">No tracking, by design</span></span></div>
+  </div>
 </footer>
 
-<script>
-let lang='it';
-function toggleLang(){
-  lang = lang === 'it' ? 'en' : 'it';
-  document.querySelectorAll('[data-lang]').forEach(el => {
-    el.style.display = el.dataset.lang === lang ? '' : 'none';
-  });
-  document.getElementById('langBtn').textContent = lang === 'it' ? 'EN' : 'IT';
-  document.documentElement.lang = lang;
-}
-</script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavori | Edgine Studio</title>
+<meta name="description" content="Casi studio e progetti di Edgine Studio: inferenza bayesiana, ottimizzazione, visione artificiale, ricerca semantica e agenti senza LLM.">
+<link rel="canonical" href="https://www.edgine.it/lavori.html">
+<meta property="og:title" content="Lavori — Edgine Studio">
+<meta property="og:image" content="https://www.edgine.it/logo.png">
+<meta name="theme-color" content="#0A0F1F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>try{var l=localStorage.getItem('edgine-lang');if(l)document.documentElement.setAttribute('data-lang',l)}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="./" class="brand" aria-label="Edgine Studio, home"><img src="logo.png" alt="" width="34" height="34"><span>EDGINE STUDIO</span></a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="soluzioni.html"><span class="it">Soluzioni</span><span class="en">Solutions</span></a>
+      <a href="lavori.html" aria-current="page"><span class="it">Lavori</span><span class="en">Work</span></a>
+      <a href="metodo.html"><span class="it">Metodo</span><span class="en">Method</span></a>
+      <a href="studio.html"><span class="it">Studio</span><span class="en">Studio</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" type="button" aria-label="Cambia lingua / Switch language">EN</button>
+      <a class="btn btn-primary btn-sm" href="#contatti"><span class="it">Prenota la diagnosi</span><span class="en">Book a diagnostic</span></a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <canvas data-embed="dense" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow"><span class="it">Lavori</span><span class="en">Work</span></p>
+    <h1 class="h1" style="max-width:900px"><span class="it">Clienti, ricerca, prototipi. <span class="grad-text">Stesso rigore.</span></span><span class="en">Clients, research, prototypes. <span class="grad-text">Same rigour.</span></span></h1>
+    <p class="lead"><span class="it">Progetti per clienti, ricerca pubblica e R&amp;D interna, tutti allo stesso livello. Ognuno con quello che è stato fatto e quello che ne è uscito.</span><span class="en">Client projects, public research and internal R&amp;D, all at the same level. Each with what was done and what came out of it.</span></p>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">In evidenza</span><span class="en">Featured</span></p>
+      <h2 class="h2"><span class="it">Tre casi che spiegano il metodo.</span><span class="en">Three cases that explain the method.</span></h2>
+    </div>
+
+    <article class="card case feature reveal" id="fastparam">
+      <div class="case-visual">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#528FD0" opacity=".55"><ellipse cx="230" cy="130" rx="130" ry="62" transform="rotate(-20 230 130)"/><ellipse cx="230" cy="130" rx="86" ry="40" transform="rotate(-20 230 130)"/><ellipse cx="230" cy="130" rx="42" ry="18" transform="rotate(-20 230 130)" stroke="#59D1B5"/></g>
+          <path class="fc-line" d="M40 250L80 210 110 230 140 170 170 190 200 140 225 160 250 120 270 135 290 118" fill="none" stroke="#59D1B5" stroke-width="2"/>
+        </svg>
+        <p class="case-metric">1000×<small class="it">tempo di campionamento MCMC ridotto</small><small class="en">less MCMC sampling time</small></p>
+      </div>
+      <div class="case-body">
+        <p class="ctx"><span class="it">Ricerca · Koexai per ICSC · 2024–2026</span><span class="en">Research · Koexai for ICSC · 2024–2026</span></p>
+        <h3>FastParam: <span class="it">onde gravitazionali dai dati delle pulsar</span><span class="en">gravitational waves from pulsar data</span></h3>
+        <div class="cs-rows">
+          <div><b><span class="it">Sfida</span><span class="en">Challenge</span></b><span><span class="it">Stimare il fondo stocastico di onde gravitazionali (SGWB) da dati di pulsar: inferenza bayesiana ad alta dimensionalità, lentissima con i campionatori classici.</span><span class="en">Estimate the stochastic gravitational-wave background (SGWB) from pulsar data: high-dimensional Bayesian inference, very slow with classic samplers.</span></span></div>
+          <div><b><span class="it">Approccio</span><span class="en">Approach</span></b><span><span class="it">Scelta architetturale di un modello generativo addestrato su un cluster di CPU, poi riduzione della dimensionalità ottimizzando gli iperparametri con metaeuristiche.</span><span class="en">An architectural choice of generative model trained on a CPU cluster, then dimensionality reduction by optimising hyperparameters with metaheuristics.</span></span></div>
+          <div><b><span class="it">Risultato</span><span class="en">Result</span></b><span><span class="it">Campionamento 1000× più veloce; parametri ridotti di 3× e inferenza fino a 100× più veloce oltre il guadagno precedente, con perdita di accuratezza trascurabile. Segnale estratto fino a 50× più debole del rumore.</span><span class="en">Sampling 1000× faster; parameters cut 3× and inference up to 100× faster on top of that, with negligible accuracy loss. Signal extracted up to 50× weaker than the noise.</span></span></div>
+          <div><b><span class="it">Uscite</span><span class="en">Output</span></b><span><span class="it">Un articolo pubblicato (Springer LNCS), due in revisione; presentato a ISC25 della Decision Science Alliance.</span><span class="en">One paper published (Springer LNCS), two under review; presented at ISC25 of the Decision Science Alliance.</span></span></div>
+        </div>
+        <div class="tags"><span class="tag">Bayesian inference</span><span class="tag">MCMC</span><span class="tag">Generative models</span><span class="tag">Metaheuristics</span><span class="tag">HPC</span></div>
+      </div>
+    </article>
+
+    <article class="card case feature reveal" id="capex">
+      <div class="case-visual">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="gantt">
+            <rect class="job" x="60" y="60" width="260" height="24" rx="6" fill="#59D1B5"/>
+            <rect class="job" x="60" y="100" width="180" height="24" rx="6" fill="#2A335C" style="animation-delay:.15s"/>
+            <rect class="job" x="60" y="140" width="220" height="24" rx="6" fill="#59D1B5" style="animation-delay:.3s"/>
+            <rect class="job" x="60" y="180" width="120" height="24" rx="6" fill="#2A335C" style="animation-delay:.45s"/>
+            <rect class="job" x="60" y="220" width="200" height="24" rx="6" fill="#4652E4" style="animation-delay:.6s"/>
+          </g>
+          <path d="M300 40V260" stroke="#FF6B7A" stroke-dasharray="4 4"/>
+        </svg>
+        <p class="case-metric">ABSA + MIP<small class="it">dal sentiment al budget</small><small class="en">from sentiment to budget</small></p>
+      </div>
+      <div class="case-body">
+        <p class="ctx"><span class="it">Cliente · HoReCa · 2026</span><span class="en">Client · Hospitality · 2026</span></p>
+        <h3><span class="it">Recensioni che decidono gli investimenti</span><span class="en">Reviews that decide the investments</span></h3>
+        <div class="cs-rows">
+          <div><b><span class="it">Sfida</span><span class="en">Challenge</span></b><span><span class="it">Migliaia di recensioni, budget limitato: quali interventi migliorano davvero l'esperienza dei clienti?</span><span class="en">Thousands of reviews, a limited budget: which interventions really improve the customer experience?</span></span></div>
+          <div><b><span class="it">Approccio</span><span class="en">Approach</span></b><span><span class="it">Sentiment per aspetto (ABSA) proprietario, con un voto a stelle per ogni tema; funzione di punteggio esposta come API serverless; programmazione matematica per scegliere il sottoinsieme ottimo di interventi con criteri e vincoli di budget.</span><span class="en">Proprietary aspect-based sentiment (ABSA) with a star score per topic; the scoring function deployed as a serverless API; mathematical programming to pick the optimal subset of interventions under custom criteria and budget constraints.</span></span></div>
+          <div><b><span class="it">Risultato</span><span class="en">Result</span></b><span><span class="it">Una dashboard standard per chi decide, più un agente di ricerca che stima il costo degli interventi da prezzi unitari e metrature.</span><span class="en">A standard dashboard for decision-makers, plus a search agent that estimates intervention costs from unit prices and sizes.</span></span></div>
+        </div>
+        <div class="tags"><span class="tag">ABSA</span><span class="tag">Integer programming</span><span class="tag">Serverless</span><span class="tag">Dashboard</span></div>
+      </div>
+    </article>
+
+    <article class="card case feature reveal" id="agent">
+      <div class="case-visual">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M40 240C170 240 200 60 330 60H400" fill="none" stroke="#59D1B5" stroke-width="3"/>
+          <g fill="#4652E4"><circle cx="60" cy="236" r="5"/><circle cx="90" cy="240" r="5"/><circle cx="115" cy="232" r="5"/><circle cx="140" cy="238" r="5"/></g>
+          <g fill="#59D1B5"><circle cx="260" cy="66" r="5"/><circle cx="290" cy="60" r="5"/><circle cx="320" cy="64" r="5"/><circle cx="350" cy="58" r="5"/></g>
+          <circle class="ring" cx="200" cy="150" r="30" fill="none" stroke="#fff" stroke-width="1"/>
+        </svg>
+        <p class="case-metric">0,99 F1<small class="it">inferenza in millisecondi</small><small class="en">millisecond inference</small></p>
+      </div>
+      <div class="case-body">
+        <p class="ctx"><span class="it">R&amp;D interna · Edge AI e Physical AI · 2026</span><span class="en">Internal R&amp;D · Edge AI &amp; Physical AI · 2026</span></p>
+        <h3><span class="it">Un agente autonomo senza LLM</span><span class="en">An autonomous agent without an LLM</span></h3>
+        <div class="cs-rows">
+          <div><b><span class="it">Tesi</span><span class="en">Thesis</span></b><span><span class="it">"Agente" e "generativo" sono concetti indipendenti: l'autonomia non richiede un modello linguistico.</span><span class="en">"Agentic" and "generative" are independent ideas: autonomy does not require a language model.</span></span></div>
+          <div><b><span class="it">Approccio</span><span class="en">Approach</span></b><span><span class="it">Decisioni guidate da regressione logistica su grandezze fisiche e da algoritmi di visione artificiale scritti su misura.</span><span class="en">Decisions driven by logistic regression on physical quantities and custom computer-vision algorithms.</span></span></div>
+          <div><b><span class="it">Risultato</span><span class="en">Result</span></b><span><span class="it">F1 di 0,99 e tempi di inferenza nell'ordine dei millisecondi, su dati simulati.</span><span class="en">0.99 F1 score and millisecond inference time, on simulated data.</span></span></div>
+        </div>
+        <div class="tags"><span class="tag">Logistic regression</span><span class="tag">Computer vision</span><span class="tag">Edge AI</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ALL WORK -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><span class="it">Tutti i lavori</span><span class="en">All work</span></p>
+      <h2 class="h2"><span class="it">L'archivio completo.</span><span class="en">The full archive.</span></h2>
+    </div>
+    <div class="filters" role="group" aria-label="Filtra">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="it">Tutti</span><span class="en">All</span></button>
+      <button class="chip" type="button" data-filter="opt" aria-pressed="false"><span class="it">Ottimizzazione</span><span class="en">Optimisation</span></button>
+      <button class="chip" type="button" data-filter="inf" aria-pressed="false"><span class="it">Statistica e inferenza</span><span class="en">Statistics &amp; inference</span></button>
+      <button class="chip" type="button" data-filter="vis" aria-pressed="false"><span class="it">Visione</span><span class="en">Vision</span></button>
+      <button class="chip" type="button" data-filter="search" aria-pressed="false"><span class="it">Ricerca e documenti</span><span class="en">Search &amp; documents</span></button>
+      <button class="chip" type="button" data-filter="data" aria-pressed="false"><span class="it">Dati e analytics</span><span class="en">Data &amp; analytics</span></button>
+      <button class="chip" type="button" data-filter="agents" aria-pressed="false"><span class="it">Agenti</span><span class="en">Agents</span></button>
+      <button class="chip" type="button" data-filter="venture" aria-pressed="false">Start-up</button>
+    </div>
+
+    <div class="work-grid">
+      <article class="card work" data-tags="search">
+        <div class="top"><span class="ctx"><span class="it">Edgine · editoria</span><span class="en">Edgine · publishing</span></span><span class="yr">2026</span></div>
+        <h3>ArchivIA</h3>
+        <p><span class="it">Estrazione strutturata da scansioni con OCR e riconoscimento del layout, indicizzazione vettoriale di articoli e metadati, ricerca semantica integrata negli strumenti di ricerca esistenti e Q&amp;A sui documenti con filtri esatti sui metadati.</span><span class="en">Structured extraction from scans with OCR and layout recognition, vector indexing of articles and metadata, semantic search inside existing search tools, and document Q&amp;A with exact metadata filters.</span></p>
+        <p class="result"><span class="it">In via di standardizzazione come servizio per editori digitali</span><span class="en">Being standardised as a service for digital publishers</span></p>
+      </article>
+      <article class="card work" data-tags="search vis">
+        <div class="top"><span class="ctx"><span class="it">Cliente · arredamento</span><span class="en">Client · furniture</span></span><span class="yr">2026</span></div>
+        <h3><span class="it">Ricerca visiva nel catalogo</span><span class="en">Visual catalogue search</span></h3>
+        <p><span class="it">Immagini estratte dal catalogo di un rivenditore e indicizzate con embedding multimodali per la ricerca in linguaggio naturale; pipeline a più stadi con vincoli sulla pianta della stanza e caratteristiche estratte dalle foto caricate.</span><span class="en">Images extracted from a retailer's catalogue and indexed with multimodal embeddings for natural-language retrieval; a multi-stage pipeline with room-layout constraints and features extracted from uploaded photos.</span></p>
+        <p class="result"><span class="it">Backend in container rilasciato su cloud con CI/CD</span><span class="en">Containerised backend shipped to cloud with CI/CD</span></p>
+      </article>
+      <article class="card work" data-tags="agents">
+        <div class="top"><span class="ctx"><span class="it">Cliente · web agency</span><span class="en">Client · web agency</span></span><span class="yr">2026</span></div>
+        <h3><span class="it">Assistente e-commerce in sede</span><span class="en">On-premise e-commerce assistant</span></h3>
+        <p><span class="it">Consulenza strategica e scelte architetturali per un agente con accesso ai dati di spedizione, per risposte ai clienti e notifiche; modulo di recupero sulle policy di reso; modello scelto su benchmark e vincoli hardware per l'inferenza su CPU.</span><span class="en">Strategic consulting and architecture for an agent with access to shipping data, for customer answers and notifications; a retrieval module over return policies; model chosen on benchmarks and hardware limits for CPU inference.</span></p>
+        <p class="result"><span class="it">In corso: framework di valutazione pre-rilascio e guardrail</span><span class="en">In progress: pre-deployment evaluation framework and guardrails</span></p>
+      </article>
+      <article class="card work" data-tags="data">
+        <div class="top"><span class="ctx"><span class="it">Koexai · interno</span><span class="en">Koexai · internal</span></span><span class="yr">2024–26</span></div>
+        <h3><span class="it">Analytics HR automatizzata</span><span class="en">Automated HR analytics</span></h3>
+        <p><span class="it">Connessioni API per estrarre dati pseudonimizzati dei dipendenti nel rispetto del GDPR, pipeline robusta a dati corrotti e a cambi di formato, KPI per unità e organizzazione in un ambiente di lavoro asincrono.</span><span class="en">API connections extracting pseudonymised employee data under GDPR, a pipeline robust to corrupt data and format changes, KPIs for units and the organisation in an asynchronous workplace.</span></p>
+        <p class="result"><span class="it">Dashboard multipagina aggiornata in automatico con AWS Lambda</span><span class="en">Multi-page dashboard auto-updated with AWS Lambda</span></p>
+      </article>
+      <article class="card work" data-tags="data">
+        <div class="top"><span class="ctx"><span class="it">Freelance · testate locali</span><span class="en">Freelance · local news</span></span><span class="yr">2026</span></div>
+        <h3><span class="it">Analytics per giornali locali</span><span class="en">Analytics for local newspapers</span></h3>
+        <p><span class="it">Dashboard GA4 su misura per segmentare il pubblico e report periodici sugli articoli più performanti.</span><span class="en">Custom GA4 dashboard for audience segmentation and periodic reports on top-performing articles.</span></p>
+        <p class="result"><span class="it">Individuata un'ondata massiccia di bot di scraping dall'Asia orientale</span><span class="en">Detected a massive wave of scraping bots from East Asia</span></p>
+      </article>
+      <article class="card work" data-tags="opt">
+        <div class="top"><span class="ctx"><span class="it">Freelance · edilizia</span><span class="en">Freelance · construction</span></span><span class="yr">2026</span></div>
+        <h3><span class="it">Posa ottimale delle piastrelle</span><span class="en">Optimal tiling layout</span></h3>
+        <p><span class="it">Modello matematico e simulazioni per trovare punto di partenza e direzione di posa in una stanza dalla forma irregolare.</span><span class="en">Mathematical modelling and simulation to find the starting point and direction for tiling an irregularly shaped room.</span></p>
+        <p class="result"><span class="it">Numero di tagli delle piastrelle ridotto al minimo</span><span class="en">Number of tile cuts minimised</span></p>
+      </article>
+      <article class="card work" data-tags="agents">
+        <div class="top"><span class="ctx"><span class="it">Freelance · marketing</span><span class="en">Freelance · marketing</span></span><span class="yr">2026</span></div>
+        <h3><span class="it">Agente per contenuti di marketing</span><span class="en">Content marketing agent</span></h3>
+        <p><span class="it">Agente di ricerca che studia i trend del settore del cliente e genera istruzioni strutturate per i modelli di generazione di immagini.</span><span class="en">A research agent that studies trends in the client's sector and writes structured instructions for image-generation models.</span></p>
+        <p class="result"><span class="it">Costruito e consegnato</span><span class="en">Built and shipped</span></p>
+      </article>
+      <article class="card work" data-tags="agents inf">
+        <div class="top"><span class="ctx">R&amp;D</span><span class="yr">2026</span></div>
+        <h3><span class="it">Agente di fisica numerica</span><span class="en">Numerical physics agent</span></h3>
+        <p><span class="it">Un modello linguistico piccolo traduce il problema in equazioni; uno strato di orchestrazione le valida ed esegue l'integrazione numerica.</span><span class="en">A small language model turns the problem into equations; an orchestration layer validates them and runs the numerical integration.</span></p>
+        <p class="result"><span class="it">Risposte in pochi secondi su CPU, grazie a quantizzazione INT8</span><span class="en">Answers in seconds on CPU, thanks to INT8 quantisation</span></p>
+      </article>
+      <article class="card work" data-tags="vis agents">
+        <div class="top"><span class="ctx">R&amp;D</span><span class="yr">2026</span></div>
+        <h3><span class="it">Robotica in simulazione</span><span class="en">Robotics in simulation</span></h3>
+        <p><span class="it">Sperimentazione con modelli Vision-Language-Action per il controllo di robot in ambiente simulato.</span><span class="en">Experiments with Vision-Language-Action models for robot control in a simulated environment.</span></p>
+        <p class="result"><span class="it">In corso</span><span class="en">Ongoing</span></p>
+      </article>
+      <article class="card work" data-tags="opt">
+        <div class="top"><span class="ctx">R&amp;D</span><span class="yr">—</span></div>
+        <h3><span class="it">Algoritmi neuromorfici per QUBO</span><span class="en">Neuromorphic algorithms for QUBO</span></h3>
+        <p><span class="it">Implementazione di algoritmi neuromorfici per problemi di ottimizzazione binaria quadratica (QUBO).</span><span class="en">Neuromorphic algorithms for quadratic unconstrained binary optimisation (QUBO).</span></p>
+        <p class="result"><span class="it">Calcolo non convenzionale per l'ottimizzazione</span><span class="en">Unconventional computing for optimisation</span></p>
+      </article>
+      <article class="card work" data-tags="opt">
+        <div class="top"><span class="ctx">R&amp;D</span><span class="yr">—</span></div>
+        <h3><span class="it">Ottimizzazione della supply chain</span><span class="en">Supply chain optimisation</span></h3>
+        <p><span class="it">Web app per l'ottimizzazione di una supply chain molti-a-molti a singolo stadio.</span><span class="en">Web app for many-to-many single-step supply chain optimisation.</span></p>
+        <p class="result"><span class="it">Allocazione ottima tra fornitori e destinazioni</span><span class="en">Optimal allocation between suppliers and destinations</span></p>
+      </article>
+      <article class="card work" data-tags="agents">
+        <div class="top"><span class="ctx">R&amp;D</span><span class="yr">—</span></div>
+        <h3><span class="it">Assistente multi-agente</span><span class="en">Multi-agent assistant</span></h3>
+        <p><span class="it">Assistente personale multi-agente con CrewAI, per coprire le competenze mancanti nello sviluppo di progetti in solitaria.</span><span class="en">A multi-agent personal assistant with CrewAI, filling skill gaps in solo project development.</span></p>
+        <p class="result"><span class="it">Usato nel lavoro quotidiano</span><span class="en">Used in day-to-day work</span></p>
+      </article>
+      <article class="card work" data-tags="vis">
+        <div class="top"><span class="ctx"><span class="it">Accademico · UniCT</span><span class="en">Academic · UniCT</span></span><span class="yr">2023–25</span></div>
+        <h3><span class="it">Diagnostica medica con AI spiegabile</span><span class="en">Medical diagnostics with explainable AI</span></h3>
+        <p><span class="it">CRNN e Vision Transformer per polmonite, patologie cardiache e COVID-19 in flussi diagnostici ibridi uomo-macchina; regressione CORAL su TAC; classificazione CYBORG di radiografie con maschere comportamentali umane.</span><span class="en">CRNN and Vision Transformers for pneumonia, cardiac disease and COVID-19 in hybrid human-machine diagnostic workflows; CORAL regression on CT scans; CYBORG classification of X-rays with human behavioural masks.</span></p>
+        <p class="result"><span class="it">F1 oltre l'83% (CYBORG); in una challenge, accuratezza e F1 alcuni punti sopra la prima università in classifica (CORAL)</span><span class="en">Over 83% F1 (CYBORG); in a challenge, accuracy and F1 a few points above the top university on the leaderboard (CORAL)</span></p>
+      </article>
+      <article class="card work" data-tags="inf">
+        <div class="top"><span class="ctx"><span class="it">Accademico · UniCT</span><span class="en">Academic · UniCT</span></span><span class="yr">2023–25</span></div>
+        <h3><span class="it">Clustering fuzzy</span><span class="en">Fuzzy clustering</span></h3>
+        <p><span class="it">Soluzione statistica a un problema aperto da trent'anni nel clustering fuzzy, implementata come algoritmo in R.</span><span class="en">A statistical solution to a 30-year-old open problem in fuzzy clustering, implemented as an algorithm in R.</span></p>
+        <p class="result"><span class="it">Problema aperto risolto</span><span class="en">Open problem solved</span></p>
+      </article>
+      <article class="card work" data-tags="venture">
+        <div class="top"><span class="ctx">Start-up</span><span class="yr">—</span></div>
+        <h3>StartMeUp</h3>
+        <p><span class="it">Idea di export alimentare sviluppata e validata in team nel programma promosso da Eni Joule e Start Up Geeks.</span><span class="en">A food-export business idea developed and validated as a team in the programme run by Eni Joule and Start Up Geeks.</span></p>
+        <p class="result"><span class="it">Evoluta in un'impresa agritech in costruzione</span><span class="en">Evolved into an agritech business being built</span></p>
+      </article>
+      <article class="card work" data-tags="venture">
+        <div class="top"><span class="ctx">Start-up</span><span class="yr">—</span></div>
+        <h3>Samsung Innovation Campus</h3>
+        <p><span class="it">Progettazione di un filtro per olio a gravità per un collettore radiocomandato, con il disegno di IoT e connettività.</span><span class="en">Design of a gravity-driven oil filter for a remote-controlled collector, including the IoT and connectivity design.</span></p>
+        <p class="result"><span class="it">Progetto hardware + IoT completo</span><span class="en">Full hardware + IoT design</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATION -->
+<section class="section-tight dark">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow"><span class="it">Pubblicazione</span><span class="en">Publication</span></p>
+      <h2 class="h3" style="font-size:clamp(1.4rem,2.6vw,2rem)">Addressing Prior Dependence in Hierarchical Bayesian Modeling for PTA Data Analysis I: Methodology and Implementation</h2>
+    </div>
+    <div class="reveal d2">
+      <p>D'Amico, L. et al. (2026). In: Pavone, M., Coello Coello, C.A., Cerulli, R., Greco, S., Talbi, E.G. (eds) <em>Decision Sciences. DSA ISC 2025</em>. Lecture Notes in Computer Science, vol 16405. Springer, Cham.</p>
+      <a class="link-arrow" href="https://doi.org/10.1007/978-3-032-21811-7_17" target="_blank" rel="noopener">doi.org/10.1007/978-3-032-21811-7_17<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contatti">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div class="orb" aria-hidden="true"></div>
+      <div style="position:relative">
+        <h2 class="h2"><span class="it">Il prossimo caso potrebbe essere il tuo.</span><span class="en">The next case could be yours.</span></h2>
+        <p><span class="it">Partiamo da una diagnosi a prezzo fisso e misuriamo tutto, dall'inizio.</span><span class="en">We start with a fixed-price diagnostic and measure everything from day one.</span></p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:francescoali@edgine.it?subject=Diagnosi%20Edgine"><span class="it">Scrivici</span><span class="en">Email us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-light" href="https://github.com/francescoali" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="./" class="brand"><img src="logo.png" alt="" width="34" height="34"><span>EDGINE STUDIO</span></a>
+        <p><span class="it">Machine learning leggero per piccole e medie imprese. Catania, Italia.</span><span class="en">Lightweight machine learning for small and mid-size businesses. Catania, Italy.</span></p>
+      </div>
+      <div>
+        <h4><span class="it">Studio</span><span class="en">Studio</span></h4>
+        <ul><li><a href="soluzioni.html"><span class="it">Soluzioni</span><span class="en">Solutions</span></a></li><li><a href="lavori.html"><span class="it">Lavori</span><span class="en">Work</span></a></li><li><a href="metodo.html"><span class="it">Metodo</span><span class="en">Method</span></a></li><li><a href="studio.html"><span class="it">Chi siamo</span><span class="en">About</span></a></li></ul>
+      </div>
+      <div>
+        <h4><span class="it">Contatti</span><span class="en">Contact</span></h4>
+        <ul><li><a href="mailto:francescoali@edgine.it">francescoali@edgine.it</a></li><li><a href="https://www.linkedin.com/in/francesco-al%C3%AC" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/francescoali" target="_blank" rel="noopener">GitHub</a></li></ul>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p style="font-size:13.5px"><span class="it">Questo sito non usa cookie, analytics né risorse di terze parti.</span><span class="en">This site uses no cookies, analytics or third-party resources.</span></p>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Edgine Studio di Francesco Alì · Catania, IT</span><span><span class="it">Nessun tracciamento, per scelta</span><span class="en">No tracking, by design</span></span></div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
